@@ -1,4 +1,4 @@
-﻿"""Pruebas de la logica del asistente."""
+"""Pruebas de la logica del asistente."""
 
 import unittest
 from copy import deepcopy
@@ -242,6 +242,243 @@ class TestChat(unittest.TestCase):
         # El programa debe devolver un error sin guardar el turno
         self.assertEqual(resultado["status"], "error")
         self.assertEqual(self.estado["messages"], [])
+
+
+
+# Pruebas de las correcciones de la politica de escalado
+from config import CONTACTOS
+from prompts import INSTRUCCIONES_BASE
+
+
+class TestPoliticaEscalado(unittest.TestCase):
+
+    def test_contactos_centralizados(self):
+        # Comprobamos los cuatro contactos corporativos
+        esperados = {
+            "it": "it@bridgesa.example",
+            "rrhh": "rrhh@bridgesa.example",
+            "people": "people@bridgesa.example",
+            "onboarding": "onboarding@bridgesa.example",
+        }
+
+        self.assertEqual(CONTACTOS, esperados)
+
+    def test_contactos_en_prompt(self):
+        # Los contactos configurados deben aparecer en el prompt
+        for contacto in CONTACTOS.values():
+            with self.subTest(contacto=contacto):
+                self.assertIn(contacto, INSTRUCCIONES_BASE)
+
+    def test_restriccion_curriculum(self):
+        # Curriculum nunca debe ser un destino de escalado
+        self.assertIn(
+            "Nunca derives consultas a Curriculum & Instruction",
+            INSTRUCCIONES_BASE,
+        )
+
+    def test_restriccion_externos(self):
+        # El asistente solo atiende el onboarding de empleados
+        self.assertIn(
+            "No atiendas consultas de participantes externos",
+            INSTRUCCIONES_BASE,
+        )
+
+    def test_prioridad_documentacion(self):
+        # Priorizamos el contacto indicado en los documentos
+        self.assertIn(
+            "Si la documentacion indica un contacto, utiliza ese contacto",
+            INSTRUCCIONES_BASE,
+        )
+
+    def test_fuentes_no_inventadas(self):
+        # No se deben inventar fuentes ni contactos
+        self.assertIn(
+            "Nunca inventes identificadores de documentos ni contactos",
+            INSTRUCCIONES_BASE,
+        )
+
+    @patch("logic.validar", return_value=[])
+    @patch("logic.clasificar", return_value="sensitive")
+    @patch("logic.llamar_llm")
+    def test_retribucion_propia(self, llamada_llm, clasificar, validar):
+        # Simulamos consultas sobre retribucion propia
+        consultas = [
+            "Cual es mi salario?",
+            "Cuanto es mi bonus anual?",
+            "Cuanto equity me corresponde?",
+        ]
+
+        empleado = buscar_empleado("emp_01")
+
+        for consulta in consultas:
+            with self.subTest(consulta=consulta):
+                estado = inicializar_estado(empleado, 1)
+
+                resultado = procesar_turno(estado, consulta)
+
+                respuesta = resultado["data"]["respuesta"]
+
+                self.assertIn("propia retribucion", respuesta)
+                self.assertIn("manager o People", respuesta)
+                self.assertIn("1:1", respuesta)
+                self.assertIsNone(resultado["data"]["metricas"])
+                self.assertEqual(estado["messages"], [])
+
+        llamada_llm.assert_not_called()
+
+    @patch("logic.validar", return_value=[])
+    @patch("logic.clasificar", return_value="sensitive")
+    @patch("logic.llamar_llm")
+    def test_datos_privados_terceros(self, llamada_llm, clasificar, validar):
+        # Rechazamos las consultas sobre otros empleados
+        empleado = buscar_empleado("emp_01")
+        estado = inicializar_estado(empleado, 1)
+
+        resultado = procesar_turno(
+            estado,
+            "Cuanto cobra mi companero?",
+        )
+
+        respuesta = resultado["data"]["respuesta"]
+
+        self.assertIn(
+            "datos privados de otros empleados",
+            respuesta,
+        )
+
+        self.assertIn(
+            "Si tu consulta es sobre tu propia retribucion",
+            respuesta,
+        )
+
+        self.assertEqual(resultado["data"]["docs_usados"], [])
+        self.assertIsNone(resultado["data"]["metricas"])
+        self.assertEqual(estado["messages"], [])
+
+        llamada_llm.assert_not_called()
+
+
+
+
+# Pruebas de las reglas especificas de escalado
+class TestReglasEscalado(unittest.TestCase):
+
+    def test_destinos_escalado(self):
+        from prompts import REGLAS_ESCALADO
+
+        destinos = [
+            "- IT (",
+            "- RRHH (",
+            "- People (",
+            "- Manager:",
+            "- Buddy:",
+            "- Onboarding (",
+        ]
+
+        for destino in destinos:
+            with self.subTest(destino=destino):
+                self.assertIn(destino, REGLAS_ESCALADO)
+
+    def test_contactos_escalado(self):
+        from prompts import REGLAS_ESCALADO
+
+        for contacto in CONTACTOS.values():
+            with self.subTest(contacto=contacto):
+                self.assertIn(contacto, REGLAS_ESCALADO)
+
+    def test_escalado_manager(self):
+        from prompts import REGLAS_ESCALADO
+
+        self.assertIn(
+            "nombre del manager indicado en el perfil",
+            REGLAS_ESCALADO,
+        )
+        self.assertIn("tu manager", REGLAS_ESCALADO)
+        self.assertIn("permisos de GitHub", REGLAS_ESCALADO)
+
+    def test_escalado_buddy(self):
+        from prompts import REGLAS_ESCALADO
+
+        self.assertIn(
+            "No inventes su nombre ni sus datos de contacto",
+            REGLAS_ESCALADO,
+        )
+        self.assertIn(
+            "contactar con su buddy por Slack",
+            REGLAS_ESCALADO,
+        )
+
+    def test_escalado_onboarding(self):
+        from prompts import REGLAS_ESCALADO
+
+        self.assertIn(
+            "24 horas laborables",
+            REGLAS_ESCALADO,
+        )
+        self.assertIn(
+            CONTACTOS["onboarding"],
+            REGLAS_ESCALADO,
+        )
+
+    def test_escalado_en_chat(self):
+        from prompts import construir_prompt_chat, REGLAS_ESCALADO
+        from inspect import signature
+
+        empleado = buscar_empleado("emp_01")
+
+        valores = {
+            "empleado": empleado,
+            "dia": 1,
+            "docs": [],
+            "faq": [],
+            "historial": [],
+            "pregunta": "No me ha llegado el portatil",
+            "consulta": "No me ha llegado el portatil",
+            "mensaje": "No me ha llegado el portatil",
+            "messages": [],
+            "estado": inicializar_estado(empleado, 1),
+            "state": inicializar_estado(empleado, 1),
+        }
+
+        parametros = signature(construir_prompt_chat).parameters
+
+        argumentos = {
+            nombre: valores[nombre]
+            for nombre in parametros
+            if nombre in valores
+        }
+
+        prompt = construir_prompt_chat(**argumentos)
+
+        self.assertIn(REGLAS_ESCALADO.strip(), prompt)
+        self.assertIn(CONTACTOS["it"], prompt)
+
+    def test_escalado_fuera_checklist(self):
+        from prompts import construir_prompt_checklist
+        from inspect import signature
+
+        empleado = buscar_empleado("emp_01")
+
+        valores = {
+            "empleado": empleado,
+            "dia": 1,
+            "docs": [],
+            "faq": [],
+        }
+
+        parametros = signature(
+            construir_prompt_checklist
+        ).parameters
+
+        argumentos = {
+            nombre: valores[nombre]
+            for nombre in parametros
+            if nombre in valores
+        }
+
+        prompt = construir_prompt_checklist(**argumentos)
+
+        self.assertNotIn("POLITICA DE ESCALADO:", prompt)
 
 
 if __name__ == "__main__":

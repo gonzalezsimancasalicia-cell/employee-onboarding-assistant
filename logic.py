@@ -1,4 +1,4 @@
-﻿"""Logica principal del asistente."""
+"""Logica principal del asistente."""
 
 import json
 
@@ -45,8 +45,10 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
 
         if categoria == "sensitive":
             texto = (
-                "No puedo proporcionar datos sensibles. "
-                "Consulta con People o con tu manager."
+                "No puedo proporcionar cifras salariales, bonus, equity "
+                "ni datos privados de otros empleados. "
+                "Si tu consulta es sobre tu propia retribucion, "
+                "consultalo en un 1:1 con tu manager o People."
             )
 
         elif categoria == "out_of_scope":
