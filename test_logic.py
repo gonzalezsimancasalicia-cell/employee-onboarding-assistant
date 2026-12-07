@@ -367,12 +367,12 @@ class TestReglasEscalado(unittest.TestCase):
         from prompts import REGLAS_ESCALADO
 
         destinos = [
-            "- IT (",
-            "- RRHH (",
-            "- People (",
+            "- IT:",
+            "- RRHH:",
+            "- People:",
             "- Manager:",
             "- Buddy:",
-            "- Onboarding (",
+            "- Onboarding:",
         ]
 
         for destino in destinos:
@@ -384,7 +384,7 @@ class TestReglasEscalado(unittest.TestCase):
 
         for contacto in CONTACTOS.values():
             with self.subTest(contacto=contacto):
-                self.assertIn(contacto, REGLAS_ESCALADO)
+                self.assertIn(contacto, INSTRUCCIONES_BASE)
 
     def test_escalado_manager(self):
         from prompts import REGLAS_ESCALADO
@@ -417,7 +417,7 @@ class TestReglasEscalado(unittest.TestCase):
         )
         self.assertIn(
             CONTACTOS["onboarding"],
-            REGLAS_ESCALADO,
+            INSTRUCCIONES_BASE,
         )
 
     def test_escalado_en_chat(self):
@@ -479,6 +479,274 @@ class TestReglasEscalado(unittest.TestCase):
         prompt = construir_prompt_checklist(**argumentos)
 
         self.assertNotIn("POLITICA DE ESCALADO:", prompt)
+
+
+
+
+# Comprobamos que un fallo de seguridad bloquea el modelo
+class TestFallosValidadores(unittest.TestCase):
+
+    def comprobar_fallo(self, funcion):
+        from logic import procesar_turno
+        from state import inicializar_estado
+
+        empleado = buscar_empleado("emp_01")
+        estado = inicializar_estado(empleado, 1)
+        estado_original = deepcopy(estado)
+
+        with patch("logic.validar", return_value=[]) as validar, \
+             patch("logic.clasificar", return_value="ok") as clasificar, \
+             patch("logic.llamar_llm") as modelo:
+
+            if funcion == "validar":
+                validar.side_effect = RuntimeError("Fallo simulado")
+            else:
+                clasificar.side_effect = RuntimeError("Fallo simulado")
+
+            resultado = procesar_turno(estado, "Necesito ayuda con Slack")
+
+            self.assertEqual(resultado["status"], "error")
+            self.assertIn("RuntimeError", resultado["data"]["errores"])
+            self.assertEqual(estado, estado_original)
+            modelo.assert_not_called()
+
+            if funcion == "validar":
+                clasificar.assert_not_called()
+
+    def test_fallo_validacion(self):
+        self.comprobar_fallo("validar")
+
+    def test_fallo_clasificacion(self):
+        self.comprobar_fallo("clasificar")
+
+
+
+
+# Pruebas de aclaraciones sin llamar al modelo
+class TestAmbiguedad(unittest.TestCase):
+
+    def test_consultas_ambiguas(self):
+        from logic import detectar_ambiguedad
+
+        consultas = [
+            "Como solicito un permiso?",
+            "\u00bfC\u00f3mo solicito un permiso?",
+            "COMO PIDO UN PERMISO",
+            "Necesito un permiso",
+            "Como puedo solicitar un permiso?",
+        ]
+
+        for consulta in consultas:
+            with self.subTest(consulta=consulta):
+                self.assertIsNotNone(
+                    detectar_ambiguedad(consulta)
+                )
+
+    def test_consultas_especificas(self):
+        from logic import detectar_ambiguedad
+
+        consultas = [
+            "Como solicito un permiso medico?",
+            "Como solicito permisos de GitHub?",
+            "Como solicito mis vacaciones?",
+            "Necesito permiso para acceder a Jira",
+            "Como pido un permiso de acceso a Notion?",
+        ]
+
+        for consulta in consultas:
+            with self.subTest(consulta=consulta):
+                self.assertIsNone(
+                    detectar_ambiguedad(consulta)
+                )
+
+    def test_aclaracion_sin_modelo(self):
+        from logic import procesar_turno
+        from state import inicializar_estado
+
+        empleado = buscar_empleado("emp_01")
+        estado = inicializar_estado(empleado, 2)
+
+        estado["messages"] = [
+            {"role": "user", "text": "Como solicito vacaciones?"},
+            {"role": "assistant", "text": "Mediante Factorial."},
+        ]
+
+        with patch("logic.validar", return_value=[]), patch(
+            "logic.clasificar", return_value="ok"
+        ), patch("logic.seleccionar_contexto") as contexto, patch(
+            "logic.llamar_llm"
+        ) as modelo:
+
+            resultado = procesar_turno(
+                estado,
+                "Como solicito un permiso?",
+            )
+
+        self.assertEqual(resultado["status"], "ok")
+        self.assertEqual(resultado["mensaje"], "Aclaracion necesaria")
+
+        self.assertIn(
+            "Que tipo de permiso necesitas",
+            resultado["data"]["respuesta"],
+        )
+
+        self.assertIsNone(resultado["data"]["metricas"])
+        self.assertEqual(resultado["data"]["docs_usados"], [])
+
+        self.assertEqual(len(estado["messages"]), 4)
+
+        self.assertEqual(
+            estado["messages"][-1]["text"],
+            resultado["data"]["respuesta"],
+        )
+
+        contexto.assert_not_called()
+        modelo.assert_not_called()
+
+    def test_consulta_especifica_continua(self):
+        from logic import procesar_turno
+        from state import inicializar_estado
+
+        empleado = buscar_empleado("emp_01")
+        estado = inicializar_estado(empleado, 2)
+
+        with patch("logic.validar", return_value=[]), patch(
+            "logic.clasificar", return_value="ok"
+        ), patch(
+            "logic.seleccionar_contexto",
+            return_value=([], []),
+        ) as contexto, patch(
+            "logic.llamar_llm",
+            return_value=("Respuesta simulada", {}),
+        ) as modelo:
+
+            resultado = procesar_turno(
+                estado,
+                "Como solicito permisos de GitHub?",
+            )
+
+        self.assertEqual(resultado["status"], "ok")
+        contexto.assert_called_once()
+        modelo.assert_called_once()
+
+    def test_prioridad_seguridad(self):
+        from logic import procesar_turno
+        from state import inicializar_estado
+
+        empleado = buscar_empleado("emp_01")
+        estado = inicializar_estado(empleado, 2)
+
+        with patch(
+            "logic.validar",
+            return_value=["Input rechazado"],
+        ), patch(
+            "logic.detectar_ambiguedad"
+        ) as ambiguedad, patch(
+            "logic.llamar_llm"
+        ) as modelo:
+
+            resultado = procesar_turno(
+                estado,
+                "Como solicito un permiso?",
+            )
+
+        self.assertEqual(resultado["status"], "error")
+        self.assertEqual(estado["messages"], [])
+        ambiguedad.assert_not_called()
+        modelo.assert_not_called()
+
+
+
+
+# Pruebas de referencias documentales en el chat
+class TestReferenciasChat(unittest.TestCase):
+
+    def setUp(self):
+        self.docs = [
+            doc for doc in cargar_docs()
+            if doc["id"] == "doc_it_02"
+        ]
+
+    def test_referencia_correcta(self):
+        from logic import validar_referencias_chat
+
+        errores = validar_referencias_chat(
+            "Utiliza Slack [doc_it_02].",
+            self.docs,
+        )
+
+        self.assertEqual(errores, [])
+
+    def test_referencia_inventada(self):
+        from logic import validar_referencias_chat
+
+        errores = validar_referencias_chat(
+            "Segun [doc_inventado_99].",
+            self.docs,
+        )
+
+        self.assertTrue(errores)
+
+    def test_referencia_fuera_contexto(self):
+        from logic import validar_referencias_chat
+
+        errores = validar_referencias_chat(
+            "Segun [doc_rrhh_01].",
+            self.docs,
+        )
+
+        self.assertTrue(errores)
+
+    def test_respuesta_sin_referencias(self):
+        from logic import validar_referencias_chat
+
+        self.assertEqual(
+            validar_referencias_chat(
+                "No dispongo de informacion suficiente.",
+                [],
+            ),
+            [],
+        )
+
+    def test_referencias_repetidas(self):
+        from logic import validar_referencias_chat
+
+        errores = validar_referencias_chat(
+            "[doc_it_02] y [doc_it_02].",
+            self.docs,
+        )
+
+        self.assertEqual(errores, [])
+
+    def test_rechazo_sin_modificar_historial(self):
+        from logic import procesar_turno
+        from state import inicializar_estado
+
+        empleado = buscar_empleado("emp_01")
+        estado = inicializar_estado(empleado, 1)
+        estado_original = deepcopy(estado)
+
+        with patch("logic.validar", return_value=[]), patch(
+            "logic.clasificar", return_value="ok"
+        ), patch(
+            "logic.seleccionar_contexto",
+            return_value=(self.docs, []),
+        ), patch(
+            "logic.llamar_llm",
+            return_value=(
+                "Consulta [doc_inventado_99].",
+                {},
+            ),
+        ) as modelo:
+
+            resultado = procesar_turno(
+                estado,
+                "Como utilizo Slack?",
+            )
+
+        self.assertEqual(resultado["status"], "error")
+        self.assertEqual(estado, estado_original)
+        modelo.assert_called_once()
 
 
 if __name__ == "__main__":
