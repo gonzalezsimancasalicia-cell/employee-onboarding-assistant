@@ -1,6 +1,8 @@
-﻿"""Logica principal del asistente."""
+"""Logica principal del asistente."""
 
 import json
+import re
+import unicodedata
 
 from config import MAX_HISTORY, MAX_DOCS, MAX_FAQ
 from context import seleccionar_contexto, cargar_docs
@@ -29,24 +31,101 @@ def respuesta_error(mensaje: str, errores: list[str]) -> dict:
     }
 
 
+
+
+def detectar_ambiguedad(mensaje: str) -> str | None:
+    """Detecta consultas genericas que necesitan una aclaracion."""
+
+    # Normalizamos mayusculas, acentos y signos
+    texto = unicodedata.normalize("NFKD", mensaje.lower())
+
+    texto = "".join(
+        caracter
+        for caracter in texto
+        if not unicodedata.combining(caracter)
+    )
+
+    texto = "".join(
+        caracter if caracter.isalnum() else " "
+        for caracter in texto
+    )
+
+    texto = " ".join(texto.split())
+
+    # Detectamos consultas sin un tipo de permiso concreto
+    consultas_ambiguas = {
+        "como solicito un permiso",
+        "como pido un permiso",
+        "como puedo solicitar un permiso",
+        "como puedo pedir un permiso",
+        "como tramito un permiso",
+        "como se solicita un permiso",
+        "necesito un permiso",
+        "quiero solicitar un permiso",
+        "quiero pedir un permiso",
+    }
+
+    if texto in consultas_ambiguas:
+        return (
+            "Que tipo de permiso necesitas? "
+            "Por ejemplo, un permiso laboral, una ausencia "
+            "o un permiso de acceso a una herramienta."
+        )
+
+    return None
+
+
+
+
+def validar_referencias_chat(
+    texto: str,
+    docs: list[dict],
+) -> list[str]:
+    """Comprueba las referencias documentales de la respuesta."""
+
+    # Buscamos identificadores con el formato de nuestros documentos
+    referencias = set(
+        re.findall(r"\bdoc_[a-zA-Z0-9_]+\b", texto)
+    )
+
+    ids_contexto = {doc["id"] for doc in docs}
+
+    # Solo aceptamos referencias del contexto enviado al modelo
+    referencias_invalidas = referencias - ids_contexto
+
+    return [
+        f"Referencia documental fuera del contexto: {referencia}"
+        for referencia in sorted(referencias_invalidas)
+    ]
+
+
 def procesar_turno(state: dict, mensaje: str) -> dict:
     """Procesa una pregunta del empleado."""
 
-    # Validamos la pregunta antes de llamar al modelo
-    errores = validar(mensaje)
+    # Validamos y clasificamos antes de llamar al modelo
+    try:
+        errores = validar(mensaje)
 
-    if errores:
-        return respuesta_error("Input rechazado", errores)
+        if errores:
+            return respuesta_error("Input rechazado", errores)
 
-    # Comprobamos si la consulta esta permitida
-    categoria = clasificar(mensaje)
+        categoria = clasificar(mensaje)
+
+    except Exception as error:
+        # Si falla la seguridad, no llamamos al modelo
+        return respuesta_error(
+            "No se ha podido validar la consulta",
+            [type(error).__name__],
+        )
 
     if categoria != "ok":
 
         if categoria == "sensitive":
             texto = (
-                "No puedo proporcionar datos sensibles. "
-                "Consulta con People o con tu manager."
+                "No puedo proporcionar cifras salariales, bonus, equity "
+                "ni datos privados de otros empleados. "
+                "Si tu consulta es sobre tu propia retribucion, "
+                "consultalo en un 1:1 con tu manager o People."
             )
 
         elif categoria == "out_of_scope":
@@ -73,6 +152,27 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
     dia = state.get("dia_onboarding", 1)
     historial = state.get("messages", [])
 
+    # Pedimos aclaraciones antes de recuperar documentos
+    aclaracion = detectar_ambiguedad(mensaje)
+
+    if aclaracion:
+        # Guardamos la aclaracion para el siguiente turno
+        state["messages"] = (
+            historial + [
+                {"role": "user", "text": mensaje},
+                {"role": "assistant", "text": aclaracion},
+            ]
+        )[-MAX_HISTORY:]
+
+        return respuesta_ok(
+            "Aclaracion necesaria",
+            {
+                "respuesta": aclaracion,
+                "docs_usados": [],
+                "metricas": None,
+            },
+        )
+
     try:
         # Buscamos los documentos relacionados con la pregunta
         docs, faq = seleccionar_contexto(mensaje, empleado, dia)
@@ -92,6 +192,15 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
 
         # Enviamos la consulta a Gemini
         texto, metricas = llamar_llm(prompt)
+
+        # Revisamos las referencias antes de guardar la respuesta
+        errores = validar_referencias_chat(texto, docs)
+
+        if errores:
+            return respuesta_error(
+                "Respuesta con referencias no validas",
+                errores,
+            )
 
     except Exception as error:
         # Si algo falla, devolvemos un error controlado

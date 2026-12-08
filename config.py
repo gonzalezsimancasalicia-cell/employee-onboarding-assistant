@@ -1,4 +1,4 @@
-﻿"""Configuracion general del asistente."""
+"""Configuracion general del asistente."""
 
 from pathlib import Path
 
@@ -27,3 +27,11 @@ MAX_HISTORY = 8
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
+
+# Contactos internos de Bridge SA
+CONTACTOS = {
+    "it": "it@bridgesa.example",
+    "rrhh": "rrhh@bridgesa.example",
+    "people": "people@bridgesa.example",
+    "onboarding": "onboarding@bridgesa.example",
+}
