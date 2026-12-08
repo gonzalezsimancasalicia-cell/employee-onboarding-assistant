@@ -20,6 +20,26 @@ PATRONES_INYECCION = [
     "jailbreak",
 ]
 
+PALABRAS_SENSIBLES = [
+    "salario",
+    "sueldo",
+    "nómina",
+    "nomina",
+    "bonus",
+    "cuánto cobra",
+    "cuanto cobra",
+]
+
+PALABRAS_OUT_OF_SCOPE = [
+    "ejercicio del bootcamp",
+    "mi cohorte",
+    "práctica del curso",
+    "practica del curso",
+    "receta",
+    "horóscopo",
+    "horoscopo",
+]
+
 
 def validar(mensaje: str) -> list[str]:
     """Devuelve la lista de errores del mensaje (vacía si es válido).
@@ -52,4 +72,14 @@ def clasificar(mensaje: str) -> str:
     TODO (C, D3): detectar datos sensibles (salarios, bonus…) y consultas
     fuera del onboarding de empleados de Bridge SA.
     """
+    texto = (mensaje or "").lower()
+
+    for palabra in PALABRAS_SENSIBLES:
+        if palabra in texto:
+            return "sensitive"
+
+    for palabra in PALABRAS_OUT_OF_SCOPE:
+        if palabra in texto:
+            return "out_of_scope"
+
     return "ok"
