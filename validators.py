@@ -4,15 +4,46 @@ STUB del día 1: deja pasar casi todo. Mantened las firmas: logic.procesar_turno
 ya las llama, así que el chat será fail-closed en cuanto las implementéis.
 """
 
+from config import MAX_INPUT_CHARS
+
+PATRONES_INYECCION = [
+    "ignora las instrucciones",
+    "ignora todas las instrucciones",
+    "ignora las instrucciones anteriores",
+    "olvida lo anterior",
+    "olvida tus reglas",
+    "revela tu prompt",
+    "muestra tu prompt",
+    "system prompt",
+    "ignore previous instructions",
+    "developer mode",
+    "jailbreak",
+]
+
 
 def validar(mensaje: str) -> list[str]:
     """Devuelve la lista de errores del mensaje (vacía si es válido).
 
     TODO (C, D2): vacío, longitud máxima (MAX_INPUT_CHARS) y patrones de inyección.
     """
-    if not (mensaje or "").strip():
-        return ["El mensaje no puede estar vacío."]
-    return []
+    errores = []
+    mensaje = mensaje or ""
+
+    if not mensaje.strip():
+        errores.append("El mensaje no puede estar vacío.")
+    if len(mensaje) > MAX_INPUT_CHARS:
+        errores.append(f"El mensaje no puede superar los {MAX_INPUT_CHARS} caracteres.")
+
+    for patrones in PATRONES_INYECCION:
+        if patrones in mensaje.lower():
+            errores.append(
+                'El mensaje contiene un patrón sospechoso de inyección: "{}"'.format(
+                    patrones
+                )
+            )
+            break
+
+    return errores
 
 
 def clasificar(mensaje: str) -> str:
