@@ -749,5 +749,112 @@ class TestReferenciasChat(unittest.TestCase):
         modelo.assert_called_once()
 
 
+
+
+class TestContextoConversacional(unittest.TestCase):
+
+    def setUp(self):
+        self.empleado = {
+            "id": "emp_01",
+            "departamento": "engineering",
+        }
+
+        self.state = {
+            "empleado": self.empleado,
+            "dia_onboarding": 3,
+            "messages": [
+                {"role": "user", "text": "Como solicito vacaciones?"},
+                {"role": "assistant", "text": "Desde Factorial."},
+            ],
+        }
+
+        self.doc = {"id": "doc_rrhh_01"}
+
+    def ejecutar_turno(self, mensaje, contextos):
+        from unittest.mock import patch
+        import logic
+
+        with (
+            patch("logic.validar", return_value=[]),
+            patch("logic.clasificar", return_value="ok"),
+            patch(
+                "logic.seleccionar_contexto",
+                side_effect=contextos,
+            ) as selector,
+            patch(
+                "logic.llamar_llm",
+                return_value=("Respuesta de prueba.", {}),
+            ) as llm,
+        ):
+            resultado = logic.procesar_turno(self.state, mensaje)
+
+        return resultado, selector, llm
+
+    def test_recupera_contexto_de_pregunta_anterior(self):
+        resultado, selector, llm = self.ejecutar_turno(
+            "Y con cuanta antelacion?",
+            [([], []), ([self.doc], [])],
+        )
+
+        self.assertEqual(resultado["status"], "ok")
+        self.assertEqual(selector.call_count, 2)
+        self.assertEqual(
+            selector.call_args.args[0],
+            "Como solicito vacaciones? Y con cuanta antelacion?",
+        )
+        self.assertEqual(
+            resultado["data"]["docs_usados"],
+            ["doc_rrhh_01"],
+        )
+        llm.assert_called_once()
+
+    def test_no_repite_busqueda_si_encuentra_documentos(self):
+        resultado, selector, llm = self.ejecutar_turno(
+            "Como solicito vacaciones?",
+            [([self.doc], [])],
+        )
+
+        self.assertEqual(resultado["status"], "ok")
+        selector.assert_called_once()
+        llm.assert_called_once()
+
+    def test_no_repite_busqueda_sin_historial(self):
+        self.state["messages"] = []
+
+        resultado, selector, llm = self.ejecutar_turno(
+            "Consulta sin documentos",
+            [([], [])],
+        )
+
+        self.assertEqual(resultado["status"], "ok")
+        selector.assert_called_once()
+        llm.assert_called_once()
+
+    def test_segunda_busqueda_tambien_sin_documentos(self):
+        resultado, selector, llm = self.ejecutar_turno(
+            "Y como funciona?",
+            [([], []), ([], [])],
+        )
+
+        self.assertEqual(resultado["status"], "ok")
+        self.assertEqual(selector.call_count, 2)
+        self.assertEqual(resultado["data"]["docs_usados"], [])
+        llm.assert_called_once()
+
+    def test_no_utiliza_respuesta_anterior_como_consulta(self):
+        self.state["messages"] = [
+            {"role": "assistant", "text": "Bienvenido a Bridge SA."},
+        ]
+
+        resultado, selector, llm = self.ejecutar_turno(
+            "Consulta sin documentos",
+            [([], [])],
+        )
+
+        self.assertEqual(resultado["status"], "ok")
+        selector.assert_called_once()
+        llm.assert_called_once()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
