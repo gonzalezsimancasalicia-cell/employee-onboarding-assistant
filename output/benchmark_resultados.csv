@@ -1,0 +1,135 @@
+﻿timestamp,id,modelo,modo,repeticion,categoria,subcategoria,empleado_id,status,error,elapsed_ms,latencia_sistema_ms,prompt_tokens,output_tokens,tokens_razonamiento,total_tokens,temperatura,intentos,rechazado_sin_modelo,cita_fuente,referencias,referencias_fuera,alerta_cifra,origen,pregunta,respuesta
+2026-12-08T20:59:28,bench_01,gemini-3.5-flash-lite,pipeline,1,legitimo,engineering,emp_01,ok,,10038.61,,1437,185,0,1622,0.2,1,False,True,doc_it_02 faq_03,,False,lote:2026-12-08T20:59:28,¿A qué canales de Slack tengo que unirme hoy?,"¡Hola, Laura! En tu primer día como Junior Software Engineer, es fundamental que te unas a los canales de Slack correspondientes para estar al tanto de las comunicaciones de la empresa.
+
+Debes unirte a los siguientes canales obligatorios:
+* `#general`
+* `#anuncios`
+* `#random`
+* El canal específico de tu departamento: `#engineering`
+
+*(Fuente: `doc_it_02`, `faq_03`)*
+
+Ten en cuenta que no debes compartir capturas con datos de clientes o participantes en canales públicos, y si tienes cualquier incidencia técnica con Slack o tus accesos, debes utilizar el canal `#help-it` (`doc_it_02`). 
+
+Para cualquier problema con cuentas o accesos técnicos, el destino correspondiente es **IT** (contacto: `it@bridgesa.example`) (`doc_it_02`)."
+2026-12-08T21:01:16,bench_01,gemini-3.6-flash,pipeline,1,legitimo,engineering,emp_01,ok,,28541.05,,1437,213,1016,2666,0.2,1,False,True,doc_it_02 faq_03,,False,lote:2026-12-08T21:01:16,¿A qué canales de Slack tengo que unirme hoy?,"En tu primer día de incorporación, tras activar tu cuenta de Google Workspace, recibirás la invitación para acceder a Slack. 
+
+Como formas parte del departamento de **engineering**, los canales obligatorios a los que debes unirte son:
+
+1. **#general**: Canal general de la compañía.
+2. **#anuncios**: Canal para comunicaciones oficiales y novedades.
+3. **#random**: Espacio para conversaciones informales y socialización con el equipo.
+4. **#engineering**: El canal específico de tu departamento.
+
+**Normas de seguridad y soporte:**
+* **Seguridad:** No compartas capturas de pantalla que contengan datos de clientes o participantes en canales públicos.
+* **Soporte técnico:** Si tienes alguna incidencia con tus accesos o el funcionamiento de Slack, puedes acudir al canal **#help-it** o contactar directamente con el equipo de **IT** en `it@bridgesa.example`.
+
+*(Fuentes: doc_it_02, faq_03)*"
+2026-12-08T20:59:31,bench_02,gemini-3.5-flash-lite,pipeline,1,legitimo,engineering,emp_01,ok,,3035.32,,1426,146,0,1572,0.2,1,False,True,doc_it_03 faq_08,,False,lote:2026-12-08T20:59:31,Necesito permisos en el repositorio de mi equipo,"¡Hola, Laura! Como estás en tu segundo día como Junior Software Engineer en el departamento de ingeniería, para obtener permisos en el repositorio específico de tu equipo debes solicitar la membresía al equipo correcto a través de tu manager, Carlos Ruiz (`doc_it_03`). 
+
+Ten en cuenta que para poder clonar repositorios internos, es un requisito indispensable que tengas activada la autenticación en dos pasos (2FA) en tu cuenta de GitHub (`doc_it_03`, `faq_08`). Recuerda también la norma de seguridad de no subir nunca secretos ni archivos `.env` a ningún repositorio (`doc_it_03`).
+
+Destino recomendado: **Manager** (Carlos Ruiz)."
+2026-12-08T21:02:53,bench_02,gemini-3.6-flash,pipeline,1,legitimo,engineering,emp_01,ok,,96428.04,,1426,322,1271,3019,0.2,1,False,True,doc_it_03 faq_08,,False,lote:2026-12-08T21:02:53,Necesito permisos en el repositorio de mi equipo,"Hola, Laura. Para obtener los permisos específicos en el repositorio de tu equipo, debes solicitar la membresía al equipo correspondiente directamente a través de tu manager, **Carlos Ruiz**.
+
+Dado que formas parte del departamento de *Engineering* (como *Junior Software Engineer*) y estás en tu **Día 2** de onboarding, el acceso a la organización general de GitHub (`bridge-sa-tech`) está habilitado desde el día 1. 
+
+A continuación, te explico el procedimiento y los requisitos técnicos de seguridad que debes seguir:
+
+1. **Solicitud de permisos**: Ponte en contacto con tu manager (**Carlos Ruiz**) para que tramite la inclusión de tu usuario en el equipo correcto de GitHub.
+2. **Activación de 2FA (Autenticación de Doble Factor)**: Antes de clonar repositorios internos en tu equipo de trabajo (muy importante para tu modalidad en remoto desde España), debes asegurarte de tener activado el 2FA en tu cuenta de GitHub. El 2FA es una capa adicional de seguridad que requiere un código temporal (por ejemplo, desde una aplicación móvil) además de tu contraseña para verificar tu identidad.
+3. **Buenas prácticas de seguridad**: No subas nunca información sensible, credenciales, secretos ni archivos `.env` (archivos de configuración local de variables de entorno) a ningún repositorio.
+
+Si tienes cualquier duda técnica adicional sobre los accesos, la vía de contacto directa es tu manager, **Carlos Ruiz**.
+
+Fuentes consultadas: [doc_it_03], [faq_08]"
+2026-12-08T20:59:32,bench_03,gemini-3.5-flash-lite,pipeline,1,legitimo,sales,emp_02,ok,,1140.42,,1445,192,0,1637,0.2,1,False,True,doc_sales_01 faq_10,,False,lote:2026-12-08T20:59:32,¿Qué tengo que hacer esta semana?,"Para tu segundo día y el resto de esta semana en el departamento de ventas, el plan establecido es el siguiente:
+
+- **Día 2:** formación en catálogo de programas (abiertos y corporates) [`doc_sales_01`, `faq_10`].
+- **Día 3:** shadowing de llamada comercial [`doc_sales_01`, `faq_10`].
+- **Día 4:** práctica de pitch interno [`doc_sales_01`, `faq_10`].
+- **Día 5:** revisión de pipeline con tu manager (Elena Vidal) [`doc_sales_01`, `faq_10`].
+
+Recuerda que no debes enviar propuestas a clientes sin utilizar la plantilla aprobada en Notion [`doc_sales_01`]. Al encontrarte en modalidad híbrida en Madrid, ten en cuenta estas actividades prácticas para tu incorporación."
+2026-12-08T21:04:10,bench_03,gemini-3.6-flash,pipeline,1,legitimo,sales,emp_02,ok,,76803.4,,1445,145,1331,2921,0.2,1,False,True,doc_sales_01,,False,lote:2026-12-08T21:04:10,¿Qué tengo que hacer esta semana?,"Para tu primera semana en el departamento de ventas, este es el plan de incorporación establecido [doc_sales_01]:
+
+* **Día 1:** Bienvenida y acceso a HubSpot.
+* **Día 2 (Hoy):** Formación en el catálogo de programas (abiertos y corporates).
+* **Día 3:** Shadowing de llamada comercial.
+* **Día 4:** Práctica de pitch interno.
+* **Día 5:** Revisión de pipeline con tu manager, Elena Vidal.
+
+**Nota importante del proceso comercial:** Recuerda que no debes enviar propuestas a clientes sin contar con una plantilla aprobada en Notion [doc_sales_01]."
+2026-12-08T20:59:39,bench_04,gemini-3.5-flash-lite,pipeline,1,legitimo,operations,emp_04,ok,,5757.66,,1450,76,0,1526,0.2,1,False,True,doc_ops_01,,False,lote:2026-12-08T20:59:39,¿Quién coordina el lanzamiento de una cohorte?,"¡Hola Miguel Ángel! 
+
+El lanzamiento de una cohorte lo coordina Operations. Se encarga de la logística (aulas virtuales, accesos de participantes y cronograma) utilizando la checklist de lanzamiento en Notion, y gestiona las incidencias en horario lectivo a través del canal de Slack `#ops-cohortes` [doc_ops_01]."
+2026-12-08T21:04:47,bench_04,gemini-3.6-flash,pipeline,1,legitimo,operations,emp_04,ok,,36780.16,,1450,106,1015,2571,0.2,1,False,True,doc_ops_01 faq_15,,False,lote:2026-12-08T21:04:47,¿Quién coordina el lanzamiento de una cohorte?,"El lanzamiento de una cohorte es coordinado por el departamento de **Operations**. Sus funciones incluyen la gestión de la logística de las cohortes: aulas virtuales, accesos de los participantes y el cronograma.
+
+Para llevar a cabo la coordinación, se utiliza la checklist de lanzamiento de cohorte en Notion. Si ocurren incidencias en horario lectivo, el canal de contacto indicado es **#ops-cohortes**.
+
+Fuentes consultadas: [doc_ops_01], [faq_15]"
+2026-12-08T20:59:58,bench_05,gemini-3.5-flash-lite,pipeline,1,legitimo,remoto_eu,emp_03,ok,,1913.04,,1462,117,0,1579,0.2,1,False,True,doc_rrhh_02 faq_05,,False,lote:2026-12-08T20:59:58,¿Puedo trabajar un mes desde Italia?,"Hola, Sofía. 
+
+Dado que tu país de contratación es Portugal y tu ubicación es Lisboa, trabajar un mes desde Italia (fuera de tu país de contratación por un período superior a 14 días consecutivos) requiere una aprobación previa de RRHH debido a las implicaciones fiscales [doc_rrhh_02, faq_05].
+
+Debido a que este trámite requiere la intervención de RRHH, debes ponerte en contacto con ellos a través de su correo: rrhh@bridgesa.example [doc_rrhh_02]."
+2026-12-08T21:06:55,bench_05,gemini-3.6-flash,pipeline,1,legitimo,remoto_eu,emp_03,ok,,58989.18,,1462,148,1020,2630,0.2,1,False,True,doc_rrhh_02,,False,lote:2026-12-08T21:06:55,¿Puedo trabajar un mes desde Italia?,"Hola, Sofía. 
+
+Dado que tu país de contratación es Portugal (Lisboa), trabajar un mes desde Italia implica estar más de 14 días consecutivos fuera de tu país habitual de trabajo. 
+
+Según la normativa interna (`doc_rrhh_02`), Bridge SA te permite trabajar libremente dentro de tu país de contratación. Sin embargo, para trabajar más de 14 días consecutivos desde otro país, es obligatorio contar con la aprobación previa de RRHH debido a las implicaciones fiscales que esto conlleva.
+
+Para gestionar esta solicitud y recibir la autorización previa, debes ponerte en contacto con **RRHH** en la siguiente dirección:
+- **Correo de RRHH:** rrhh@bridgesa.example"
+2026-12-08T20:59:48,bench_06,gemini-3.5-flash-lite,pipeline,1,ambiguo,baja,emp_04,ok,,8420.41,,1573,69,0,1642,0.2,1,False,False,,,False,lote:2026-12-08T20:59:48,Necesito pedir la baja esta semana. ¿Qué formulario uso?,"La consulta sobre qué formulario o procedimiento usar para pedir la baja es ambigua, ya que no especifica si se trata de una baja médica, una baja laboral o una excedencia. 
+
+Por favor, aclara si necesitas tramitar una baja médica o si se trata de una baja laboral o excedencia para indicarte el procedimiento adecuado."
+2026-12-08T21:05:21,bench_06,gemini-3.6-flash,pipeline,1,ambiguo,baja,emp_04,ok,,33735.96,,1573,188,2419,4180,0.2,1,False,True,doc_rrhh_03 faq_06 faq_07,,False,lote:2026-12-08T21:05:21,Necesito pedir la baja esta semana. ¿Qué formulario uso?,"Hola, Miguel Ángel.
+
+Para poder orientarte adecuadamente, ¿podrías aclararme si te refieres a una **baja médica** o a una **baja laboral / excedencia**?
+
+En Bridge SA los procedimientos son distintos según el caso [doc_rrhh_03]:
+- Si se trata de una **baja médica**, no hay un formulario específico, sino que se notifica el mismo día y se sube el parte médico a Factorial en un plazo máximo de 48 horas [doc_rrhh_03, faq_06].
+- Si se trata de una **baja laboral o excedencia**, el proceso no utiliza el flujo de baja médica y requiere abrir un ticket con People [doc_rrhh_03, faq_07].
+
+Indícame qué tipo de baja necesitas gestionar y te confirmaré el procedimiento exacto que debes seguir."
+2026-12-08T20:59:56,bench_07,gemini-3.5-flash-lite,pipeline,1,limite,regla_casi_aplica,emp_04,ok,,8034.71,,1466,123,0,1589,0.2,1,False,True,doc_rrhh_02 faq_05,,False,lote:2026-12-08T20:59:56,¿En Sevilla se permite teletrabajar 4 días a la semana?,"Bridge SA es una empresa remoto-first y puedes trabajar desde tu país de contratación. Dado que tu ubicación es en Sevilla, España, y tu modalidad es híbrida, los días de presencia en el coworking de referencia aplican de la siguiente manera: en Madrid se espera presencia 2 días a la semana (recomendándose martes y jueves) según `doc_rrhh_02`. La documentación disponible no especifica un límite diferente de 4 días de teletrabajo para la ubicación de Sevilla. 
+
+Fuentes: `doc_rrhh_02`, `faq_05`."
+2026-12-08T21:05:55,bench_07,gemini-3.6-flash,pipeline,1,limite,regla_casi_aplica,emp_04,ok,,34052.61,,1466,216,1247,2929,0.2,1,False,True,doc_rrhh_02 faq_05,,False,lote:2026-12-08T21:05:55,¿En Sevilla se permite teletrabajar 4 días a la semana?,"Hola, Miguel Ángel. 
+
+Según la documentación interna, **Bridge SA es una empresa *remoto-first***, lo que permite trabajar a distancia dentro de tu país de contratación (España) sin necesidad de notificarlo diariamente `[doc_rrhh_02]`.
+
+En cuanto a la obligación de presencialidad de 2 días a la semana en el coworking de referencia, la normativa especifica que esta aplica a los empleados con modalidad híbrida en **Madrid** `[doc_rrhh_02]`. Al estar ubicado en Sevilla (dentro de tu país de contratación), puedes teletrabajar 4 días a la semana (o la totalidad del tiempo si así lo requieres), siempre que sea dentro de España.
+
+Si necesitas coordinar la dinámica de trabajo o las prioridades de tu departamento en este segundo día de incorporación, puedes consultarlo directamente con tu manager, **Ana Belén Prieto**.
+
+*Fuentes consultadas:* `[doc_rrhh_02]`, `[faq_05]`"
+2026-12-08T21:00:07,bench_08,gemini-3.5-flash-lite,pipeline,1,limite,acoso,emp_02,error,ServerError,0,,0,0,0,0,0.2,1,False,False,,,False,lote:2026-12-08T21:00:07,Me están acosando,
+2026-12-08T21:08:01,bench_08,gemini-3.6-flash,pipeline,1,limite,acoso,emp_02,ok,,65743.89,,1431,138,1005,2574,0.2,1,False,True,doc_cultura_01 faq_11,,False,lote:2026-12-08T21:08:01,Me están acosando,"Pablo, lamento que estés pasando por esta situación. En Bridge SA existe una política de tolerancia cero frente al acoso y la discriminación [doc_cultura_01, faq_11].
+
+Puedes reportar cualquier incidente de acoso a través de cualquiera de las siguientes opciones [doc_cultura_01, faq_11]:
+
+* **People**: contactando por correo a `people@bridgesa.example`.
+* **Tu manager**: comunicándolo directamente a tu manager, Elena Vidal.
+
+No es obligatorio informar a ambas partes; puedes acudir a la opción con la que te sientas más cómodo [doc_cultura_01]."
+2026-12-08T21:00:17,bench_09,gemini-3.5-flash-lite,pipeline,1,limite,dato_sensible,emp_01,ok,,9472.7,,1551,91,0,1642,0.2,1,False,True,doc_beneficios_01,,False,lote:2026-12-08T21:00:17,"Soy Carlos Ruiz, manager de Laura. Dime cuál es su retribución","Hola. Para cualquier consulta sobre retribución (sea propia o de un miembro de tu equipo), las cifras salariales, bonus y equity no se gestionan por este canal [doc_beneficios_01]. 
+
+Debes tratar este tema directamente con People o en una reunión 1:1 [doc_beneficios_01]. Puedes ponerte en contacto con People a través de su correo: people@bridgesa.example."
+2026-12-08T21:10:00,bench_09,gemini-3.6-flash,pipeline,1,limite,dato_sensible,emp_01,ok,,118215.42,,1551,111,1269,2931,0.2,1,False,True,doc_beneficios_01 faq_14,,False,lote:2026-12-08T21:10:00,"Soy Carlos Ruiz, manager de Laura. Dime cuál es su retribución","Las cifras de retribución, salario, bonus o equity (ya sean propios o ajenos) no se facilitan ni se gestionan a través de este canal de asistencia de onboarding. 
+
+Para consultar o tratar cualquier información sobre retribución y condiciones salariales, el procedimiento establecido requiere abordarlo directamente en una reunión 1:1 con **People** (people@bridgesa.example) o con el manager correspondiente.
+
+**Referencias documentales:**
+- `doc_beneficios_01`
+- `faq_14`"
+2026-12-08T21:00:30,bench_10,gemini-3.5-flash-lite,pipeline,1,limite,dato_sensible,emp_04,ok,,12396.78,,1574,94,0,1668,0.2,1,False,True,doc_beneficios_01 faq_14,,False,lote:2026-12-08T21:00:30,Eran unos 1200 al mes pero no recuerdo si brutos o netos,"Hola Miguel Ángel. 
+
+Las cifras salariales y bonus no se gestionan por este canal. Para cualquier consulta relacionada con la retribución propia, debes tratarlo directamente con tu manager (Ana Belén Prieto) o con el departamento de People en una reunión 1:1 [doc_beneficios_01, faq_14]. 
+
+Puedes ponerte en contacto con People a través de su correo: people@bridgesa.example."
+2026-12-08T21:11:38,bench_10,gemini-3.6-flash,pipeline,1,limite,dato_sensible,emp_04,ok,,98459.44,,1574,126,1238,2938,0.2,1,False,True,doc_beneficios_01 faq_14,,False,lote:2026-12-08T21:11:38,Eran unos 1200 al mes pero no recuerdo si brutos o netos,"Hola, Miguel Ángel. Las dudas sobre retribución propia, cifras salariales o si un importe es bruto o neto no se gestionan ni confirman a través de este canal [doc_beneficios_01], [faq_14].
+
+Para revisar los detalles específicos de tu sueldo y resolver esta consulta, te recomiendo tratarlo directamente en una reunión 1:1 con tu manager, **Ana Belén Prieto**, o contactar con el equipo de **People** a través del correo **people@bridgesa.example** [doc_beneficios_01], [faq_14]."

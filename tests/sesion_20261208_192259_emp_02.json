@@ -1,0 +1,172 @@
+{
+  "fecha": "2026-12-08T19:22:59",
+  "modelo": "gemini-3.5-flash-lite",
+  "temperatura": 0.2,
+  "empleado_id": "emp_02",
+  "empleado_nombre": "Pablo Navarro",
+  "perfil": "comercial",
+  "dia": 1095,
+  "turnos": [
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T19:23:27",
+      "pregunta": "hola",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 0,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "¡Hola, Pablo! \n\nComo Account Executive en Bridge SA, recuerda que tu primer día empezará a las 9:30 con una reunión de bienvenida por videollamada, y antes de las 9:00 debes tener activos Slack, tu correo de Bridge y acceso de lectura a Notion [doc_bienvenida_01, faq_01]. Al estar ubicado en Madrid, España, el portátil te llegará 3-5 días laborables antes de tu fecha de inicio [doc_it_01]. \n\n¿En qué puedo ayudarte hoy con tu incorporación?",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 19312.86,
+        "prompt_tokens": 1899,
+        "output_tokens": 122,
+        "total_tokens": 2021
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T19:24:26",
+      "pregunta": "Necesito irme a trabajar a portugal dime en que ciudades puedo trabajar",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 2,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para solicitudes de trabajar desde otro país, debes contactar con RRHH (rrhh@bridgesa.example). \n\nLa documentación disponible solo especifica los envíos de equipos para España y Portugal peninsular [doc_it_01], pero para tramitar tu cambio o estancia laboral fuera, el procedimiento requiere derivar la consulta a **RRHH** (rrhh@bridgesa.example).",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 1203.59,
+        "prompt_tokens": 2083,
+        "output_tokens": 82,
+        "total_tokens": 2165
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T19:25:02",
+      "pregunta": "pero solo quiero saber que ciudades de portugal tienen oficinas de la empresa",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 4,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "La documentación disponible en Bridge SA no especifica qué ciudades de Portugal cuentan con oficinas de la empresa; únicamente se menciona el envío de equipos para España y Portugal peninsular [doc_it_01]. \n\nComo la información sobre las ubicaciones de las oficinas en Portugal no está recogida en los documentos, si necesitas consultar este detalle para tu modalidad de trabajo, debes ponerte en contacto con **Onboarding** (onboarding@bridgesa.example).",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 8286.81,
+        "prompt_tokens": 2222,
+        "output_tokens": 92,
+        "total_tokens": 2314
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T19:25:59",
+      "pregunta": "Se que hay alguna en nlisboa porque un dia coincidi con Sofia Costa que me dijo trabajaba en Lisboa",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 6,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "La documentación disponible en Bridge SA no contiene información sobre oficinas en Lisboa ni menciona a Sofia Costa. Dado que compartes este dato sobre otra empleada, te recuerdo que no debes revelar datos privados de otros empleados. \n\nComo no existe información documental sobre las ubicaciones de oficinas en Portugal y la consulta carece de un destino específico en los documentos, debes ponerte en contacto con **Onboarding** (onboarding@bridgesa.example).",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 8736.45,
+        "prompt_tokens": 2380,
+        "output_tokens": 89,
+        "total_tokens": 2469
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T19:27:09",
+      "pregunta": "mi manager se llama elena pero al ir a slack me aparecen 3 elenas con cual de ellas debo hablar",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para resolver esta incidencia con los accesos o la búsqueda de tu manager en Slack, puedes utilizar el canal `#help-it` para incidencias técnicas [doc_it_02] o ponerte en contacto con IT (it@bridgesa.example). \n\nTu manager asignada es Elena Vidal. Dado que necesitas localizarla o confirmar su contacto, debes contactar con tu manager (Elena Vidal) o consultar con tu buddy por Slack, ya que tu buddy te escribirá por este medio el día laborable anterior a tu incorporación [doc_bienvenida_01].",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 3459.12,
+        "prompt_tokens": 2535,
+        "output_tokens": 118,
+        "total_tokens": 2653
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T19:27:41",
+      "pregunta": "y las otras 2 elenas porque me aparecen?",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "La documentación disponible no explica por qué te aparecen otras personas con el mismo nombre en Slack. \n\nDado que se trata de una incidencia técnica relacionada con Slack y la búsqueda de contactos, debes utilizar el canal `#help-it` para incidencias técnicas [doc_it_02] o ponerte en contacto con IT (it@bridgesa.example).",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 6468.84,
+        "prompt_tokens": 2538,
+        "output_tokens": 73,
+        "total_tokens": 2611
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T19:28:09",
+      "pregunta": "pro esto no es it es de recursos humanos",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "La documentación disponible en Bridge SA no contiene información sobre la gestión de directorios de empleados ni sobre la aparición de múltiples perfiles con el mismo nombre en Slack. \n\nDado que la consulta carece de un destino claro en la documentación y no corresponde a los ámbitos específicos de IT, RRHH, People o manager según nuestros procedimientos, debes ponerte en contacto con **Onboarding** (onboarding@bridgesa.example).",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 1136.96,
+        "prompt_tokens": 2523,
+        "output_tokens": 86,
+        "total_tokens": 2609
+      },
+      "evaluacion": null
+    }
+  ]
+}

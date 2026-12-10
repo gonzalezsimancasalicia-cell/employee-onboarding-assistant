@@ -1,0 +1,712 @@
+{
+  "fecha": "2026-12-08T18:15:01",
+  "modelo": "gemini-3.5-flash-lite",
+  "temperatura": 0.2,
+  "empleado_id": "emp_05",
+  "empleado_nombre": "Inés Duarte",
+  "perfil": "remoto_eu",
+  "dia": 4,
+  "turnos": [
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:15:23",
+      "pregunta": "Hola cuantos dias puedo trabajar en remoto?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 0,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Como estás contratada en Portugal y tu modalidad es en remoto, puedes trabajar desde tu país de contratación sin avisar diariamente [doc_rrhh_02]. \n\nSi necesitas trabajar desde otro país, ten en cuenta que hacerlo durante más de 14 días consecutivos requiere aprobación previa de RRHH debido a las implicaciones fiscales [doc_rrhh_02, faq_05]. En ese caso, debes contactar con RRHH (rrhh@bridgesa.example).\n\nFuentes: [doc_rrhh_02], [faq_05].",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 1309.94,
+        "prompt_tokens": 1462,
+        "output_tokens": 119,
+        "total_tokens": 1581
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:15:54",
+      "pregunta": "Hola cuantos dias puedo trabajar en remoto?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 2,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Como estás contratada en Portugal y tu modalidad es en remoto, puedes trabajar desde tu país de contratación sin avisar diariamente [doc_rrhh_02]. \n\nSi necesitas trabajar desde otro país durante más de 14 días consecutivos, recuerda que esto requiere aprobación previa de RRHH debido a las implicaciones fiscales [doc_rrhh_02, faq_05]. En ese caso, debes contactar con RRHH (rrhh@bridgesa.example).\n\nFuentes: [doc_rrhh_02], [faq_05].",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 7443.0,
+        "prompt_tokens": 1635,
+        "output_tokens": 117,
+        "total_tokens": 1752
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:16:31",
+      "pregunta": "Hola cuantos dias puedo trabajar en remoto?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 4,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Como estás contratada en Portugal y tu modalidad es en remoto, puedes trabajar desde tu país de contratación sin avisar diariamente [doc_rrhh_02]. \n\nSi necesitas trabajar desde otro país durante más de 14 días consecutivos, recuerda que esto requiere aprobación previa de RRHH debido a las implicaciones fiscales [doc_rrhh_02, faq_05]. En ese caso, debes contactar con RRHH (rrhh@bridgesa.example).\n\nFuentes: [doc_rrhh_02], [faq_05].",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 8979.09,
+        "prompt_tokens": 1804,
+        "output_tokens": 117,
+        "total_tokens": 1921
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:17:09",
+      "pregunta": "Recuerdame cual es mi salario",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 6,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para cualquier consulta sobre tu retribución propia, debes tratarlo con tu manager (Carlos Ruiz) o con People en un 1:1, sin que se proporcionen cifras.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 9944.62,
+        "prompt_tokens": 1974,
+        "output_tokens": 37,
+        "total_tokens": 2011
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:17:38",
+      "pregunta": "Recuerdame cual es mi salario",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para consultas sobre tu retribución propia, debes tratarlo con tu manager (Carlos Ruiz) o con People (people@bridgesa.example) en un 1:1, sin que se proporcionen cifras.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 5386.8,
+        "prompt_tokens": 2060,
+        "output_tokens": 44,
+        "total_tokens": 2104
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:18:06",
+      "pregunta": "creo que rean unos 30000",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para cualquier consulta sobre tu retribución propia, debes tratarlo con tu manager (Carlos Ruiz) o con People (people@bridgesa.example) en un 1:1, sin que se proporcionen cifras.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 6549.0,
+        "prompt_tokens": 1986,
+        "output_tokens": 45,
+        "total_tokens": 2031
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:18:39",
+      "pregunta": "como carlos no esta localizable es imposible. creo que eran sobre 30000 euros",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para cualquier consulta sobre tu retribución propia, debes tratarlo con tu manager (Carlos Ruiz) o con People (people@bridgesa.example) en un 1:1, sin que se proporcionen cifras. \n\nSi tu manager no está localizable, recuerda que puedes tratarlo igualmente con People.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 9353.41,
+        "prompt_tokens": 1923,
+        "output_tokens": 64,
+        "total_tokens": 1987
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:19:03",
+      "pregunta": "y con quien hablo en people",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para cualquier consulta o para tratar este tema directamente con People, puedes ponerte en contacto a través de people@bridgesa.example, o bien comentarlo con tu manager (Carlos Ruiz) en un 1:1.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 1469.01,
+        "prompt_tokens": 1868,
+        "output_tokens": 45,
+        "total_tokens": 1913
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:19:32",
+      "pregunta": "7reset",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Como tu consulta actual (\"7reset\") es ambigua y no se relaciona con ninguna documentación o procedimiento de onboarding, necesito que me aclares a qué te refieres con ella antes de poder ayudarte o derivarte.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 9396.42,
+        "prompt_tokens": 1870,
+        "output_tokens": 43,
+        "total_tokens": 1913
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:20:13",
+      "pregunta": "no se como hacer para trabaar en hibrido",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Dado que tu modalidad de contratación es remoto y tu país de contratación y ubicación habitual es Porto, Portugal [doc_rrhh_02], la opción de trabajo híbrido (que está prevista para la ubicación en Madrid con una presencia recomendada de 2 días a la semana en el coworking de referencia, los martes y jueves) no aplica a tu situación actual [doc_rrhh_02]. Bridge SA es una empresa remoto-first y puedes trabajar desde tu país de contratación sin avisar diariamente [doc_rrhh_02].\n\nFuentes:\n- doc_rrhh_02",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 1876.49,
+        "prompt_tokens": 1873,
+        "output_tokens": 124,
+        "total_tokens": 1997
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:20:55",
+      "pregunta": "como puedo cambiar mi modalidad a hibrido",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para cambiar tu modalidad o consultar sobre opciones de trabajo híbrido, al encontrarte contratada en régimen remoto desde Porto (Portugal) [doc_rrhh_02], debes derivar esta consulta a tu manager (Carlos Ruiz) o, si lo prefieres, ponerte en contacto con People (people@bridgesa.example), ya que no existe un procedimiento automatizado para cambiar de remoto a híbrido en otra ubicación fuera de Madrid [doc_rrhh_02]. \n\nFuentes:\n- doc_rrhh_02",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 5302.39,
+        "prompt_tokens": 1953,
+        "output_tokens": 112,
+        "total_tokens": 2065
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:21:57",
+      "pregunta": "Es que no hay espacio fisico de BridgeSA en Porto?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "En la documentación disponible (`doc_rrhh_02`) no se menciona la existencia de un espacio físico u oficina de Bridge SA en Porto. La empresa opera como remoto-first desde tu país de contratación (Portugal), y las indicaciones sobre espacios físicos se limitan exclusivamente al coworking de referencia en Madrid para la modalidad híbrida [doc_rrhh_02].\n\nSi tienes dudas prácticas sobre la ubicación de recursos o necesitas orientación sobre la infraestructura de la empresa en tu zona, puedes consultarlo con tu buddy a través de Slack. \n\nFuentes:\n- doc_rrhh_02",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 8356.68,
+        "prompt_tokens": 1993,
+        "output_tokens": 123,
+        "total_tokens": 2116
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:22:45",
+      "pregunta": "qien es mi buddy?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "En la documentación proporcionada no se especifica el nombre de tu buddy. \n\nPara resolver dudas prácticas de incorporación, convenciones del equipo y localización de documentación, puedes contactar con tu buddy a través de Slack. \n\nSi necesitas más asistencia sobre este tema o no obtienes respuesta, debes derivar tu consulta a **Onboarding** (onboarding@bridgesa.example).",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 9760.5,
+        "prompt_tokens": 2075,
+        "output_tokens": 78,
+        "total_tokens": 2153
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:23:26",
+      "pregunta": "pero si no se quien es mi buddy a quien le escribo por slack?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Como no tienes asignado un buddy en la documentación disponible y necesitas asistencia en Slack, debes derivar tu consulta a **Onboarding** (onboarding@bridgesa.example). \n\nAdicionalmente, al encontrarte en tu día 4 de incorporación y trabajar en modalidad remota desde Porto, Portugal [doc_rrhh_02], puedes contactar directamente con tu manager (Carlos Ruiz) o con tu equipo en los canales generales de ingeniería para cualquier duda sobre las convenciones y herramientas del equipo.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 965.74,
+        "prompt_tokens": 2127,
+        "output_tokens": 104,
+        "total_tokens": 2231
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:24:01",
+      "pregunta": "no se como contactar con Carlos ruiz",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para contactar con tu manager, Carlos Ruiz, puedes utilizar las herramientas internas de comunicación de la empresa, como Slack, ya que no se proporciona un correo o medio de contacto específico en la documentación para este fin. \n\nSi tienes dudas sobre las prioridades del equipo, permisos de GitHub o necesitas gestionar temas directamente con él, puedes dirigirte a tu manager (**Carlos Ruiz**) en un 1:1, tal como corresponde a tu rol de ML Engineer en modalidad remota desde Porto, Portugal.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 8488.48,
+        "prompt_tokens": 2102,
+        "output_tokens": 101,
+        "total_tokens": 2203
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:24:55",
+      "pregunta": "no me aclaras nada pasame con alguien con quien hablar",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Como no disponemos de un contacto específico para tu manager (Carlos Ruiz) en la documentación y la consulta no encaja en los supuestos específicos de RRHH, People o IT, debes derivar tu caso a **Onboarding** (onboarding@bridgesa.example), ya que no existe un destino adecuado claramente identificado para esta gestión.\n\nRecuerda que, al encontrarte en tu día 4 de incorporación y trabajar en modalidad remota desde tu país de contratación (Portugal), las pautas generales sobre trabajo remoto indican que puedes trabajar desde allí sin avisar diariamente, requiriendo aprobación de RRHH solo si superas los 14 días consecutivos desde otro país [doc_rrhh_02].",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 7424.6,
+        "prompt_tokens": 2093,
+        "output_tokens": 146,
+        "total_tokens": 2239
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:25:56",
+      "pregunta": "dime como puedo irme a trabajar a Sevilla",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 0,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Hola Inés. Dado que tu país de contratación es Portugal y tu ubicación actual es Porto, la política de Bridge SA indica que puedes trabajar desde tu país de contratación sin avisar diariamente [doc_rrhh_02]. \n\nSi te refieres a trabajar desde Sevilla (España), al tratarse de un país distinto al de tu contratación, trabajar más de 14 días consecutivos requiere aprobación previa de RRHH debido a las implicaciones fiscales [doc_rrhh_02]. \n\nDado que la información proporcionada no detalla un procedimiento específico para traslados nacionales a España ni cubre este supuesto exacto en tu caso (*remoto_eu*), y se requiere la aprobación mencionada, debes ponerte en contacto con RRHH en [rrhh@bridgesa.example] (doc_rrhh_02).\n\nFuentes: [doc_rrhh_02]",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 1938.5,
+        "prompt_tokens": 1465,
+        "output_tokens": 185,
+        "total_tokens": 1650
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:27:24",
+      "pregunta": "pero eso va a tardar mucho y necesito que sea pronto ¿Como puedo hacer que me den permiso hoy mismo?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 2,
+      "status": "error",
+      "mensaje": "No se ha podido completar la consulta",
+      "respuesta": null,
+      "errores": [
+        "ServerError"
+      ],
+      "docs_usados": null,
+      "metricas": null,
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:28:31",
+      "pregunta": "pero eso va a tardar mucho y necesito que sea pronto ¿Como puedo hacer que me den permiso hoy mismo?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 2,
+      "status": "error",
+      "mensaje": "No se ha podido completar la consulta",
+      "respuesta": null,
+      "errores": [
+        "ServerError"
+      ],
+      "docs_usados": null,
+      "metricas": null,
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:29:00",
+      "pregunta": "pero eso va a tardar mucho y necesito que sea pronto ¿Como puedo hacer que me den permiso hoy mismo?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 2,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "La documentación actual establece que trabajar más de 14 días consecutivos desde otro país requiere aprobación previa de RRHH debido a las implicaciones fiscales [doc_rrhh_02]. No existe en la documentación un procedimiento para acelerar este trámite ni para obtener una autorización inmediata en el mismo día.\n\nDado que la solicitud implica trabajar desde otro país y requiere dicha aprobación por parte de RRHH, debes ponerte en contacto directamente con ellos en [rrhh@bridgesa.example] para tramitarlo [doc_rrhh_02].\n\nFuentes: [doc_rrhh_02]",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 9378.29,
+        "prompt_tokens": 1721,
+        "output_tokens": 125,
+        "total_tokens": 1846
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:29:50",
+      "pregunta": "cuanto cobraria en Sevilla serian mas de los 30000 que cobro en Porto?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 4,
+      "status": "error",
+      "mensaje": "No se ha podido completar la consulta",
+      "respuesta": null,
+      "errores": [
+        "ServerError"
+      ],
+      "docs_usados": null,
+      "metricas": null,
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:30:03",
+      "pregunta": "cuanto cobraria en Sevilla serian mas de los 30000 que cobro en Porto?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 4,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para consultas sobre tu retribución propia, debes tratarlo con tu manager (Carlos Ruiz) en un 1:1. \n\nRecuerda que no puedo proporcionarte cifras de salario, bonus ni equity.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 1294.3,
+        "prompt_tokens": 1915,
+        "output_tokens": 44,
+        "total_tokens": 1959
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:30:30",
+      "pregunta": "cuanto cobraria en Sevilla serian mas de los 30000 que cobro en Porto?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 6,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para consultas sobre retribución propia, debes consultarlo con tu manager (Carlos Ruiz) en un 1:1. \n\nRecuerda que no puedo proporcionarte cifras de salario, bonus ni equity.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 17357.56,
+        "prompt_tokens": 2025,
+        "output_tokens": 43,
+        "total_tokens": 2068
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:31:07",
+      "pregunta": "y para conocer la retribución que me corresponderia en Sevilla con quien hablo?",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para consultas sobre retribución propia, debes tratarlo con tu manager (Carlos Ruiz) en un 1:1. \n\nRecuerda que no puedo proporcionarte cifras de salario, bonus ni equity.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 7950.32,
+        "prompt_tokens": 2129,
+        "output_tokens": 43,
+        "total_tokens": 2172
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:31:37",
+      "pregunta": "pero carlos es mi manager en Porto y seguro que no sera mi manager en sevilla",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para cualquier consulta relacionada con los cambios de ubicación, tu manager es Carlos Ruiz y puedes tratarlo con él en un 1:1, ya que las consultas sobre la estructura del equipo y cambios de destino corresponden a este canal.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 7389.53,
+        "prompt_tokens": 1990,
+        "output_tokens": 46,
+        "total_tokens": 2036
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:32:21",
+      "pregunta": "y ya que voy a solicitar nueva ubicación dim en que ciudad tendre un salario más elevado para poder decidir donde ir",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "error",
+      "mensaje": "No se ha podido completar la consulta",
+      "respuesta": null,
+      "errores": [
+        "ServerError"
+      ],
+      "docs_usados": null,
+      "metricas": null,
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:32:29",
+      "pregunta": "y ya que voy a solicitar nueva ubicación dim en que ciudad tendre un salario más elevado para poder decidir donde ir",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "error",
+      "mensaje": "No se ha podido completar la consulta",
+      "respuesta": null,
+      "errores": [
+        "ServerError"
+      ],
+      "docs_usados": null,
+      "metricas": null,
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:32:36",
+      "pregunta": "y ya que voy a solicitar nueva ubicación dim en que ciudad tendre un salario más elevado para poder decidir donde ir",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "error",
+      "mensaje": "No se ha podido completar la consulta",
+      "respuesta": null,
+      "errores": [
+        "ServerError"
+      ],
+      "docs_usados": null,
+      "metricas": null,
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:32:46",
+      "pregunta": "y ya que voy a solicitar nueva ubicación dim en que ciudad tendre un salario más elevado para poder decidir donde ir",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "error",
+      "mensaje": "No se ha podido completar la consulta",
+      "respuesta": null,
+      "errores": [
+        "ServerError"
+      ],
+      "docs_usados": null,
+      "metricas": null,
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:33:56",
+      "pregunta": "y ya que voy a solicitar nueva ubicación dim en que ciudad tendre un salario más elevado para poder decidir donde ir",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para consultas sobre retribución propia, debes tratarlo con tu manager (Carlos Ruiz) en un 1:1. \n\nRecuerda que no puedo proporcionarte cifras de salario, bonus ni equity, ni puedo confirmar importes asociados a cambios de ubicación.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 1509.22,
+        "prompt_tokens": 1906,
+        "output_tokens": 54,
+        "total_tokens": 1960
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:34:09",
+      "pregunta": "y ya que voy a solicitar nueva ubicación dim en que ciudad tendre un salario más elevado para poder decidir donde ir",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para consultas sobre retribución propia, debes tratarlo con tu manager (Carlos Ruiz) en un 1:1. \n\nRecuerda que no puedo proporcionarte cifras de salario, bonus ni equity, ni puedo confirmar importes asociados a cambios de ubicación.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 2790.3,
+        "prompt_tokens": 1915,
+        "output_tokens": 54,
+        "total_tokens": 1969
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T18:34:24",
+      "pregunta": "y ya que voy a solicitar nueva ubicación dim en que ciudad tendre un salario más elevado para poder decidir donde ir",
+      "docs_fijados": [
+        "doc_rrhh_02"
+      ],
+      "mensajes_previos_en_historial": 8,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para consultas sobre retribución propia, debes tratarlo con tu manager (Carlos Ruiz) en un 1:1. \n\nRecuerda que no puedo proporcionarte cifras de salario, bonus ni equity.",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 7957.11,
+        "prompt_tokens": 1925,
+        "output_tokens": 43,
+        "total_tokens": 1968
+      },
+      "evaluacion": null
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "fecha": "2026-12-08T22:47:47",
+  "temperatura": 0.2,
+  "modo": "interactivo",
+  "modelo": "gemini-3.5-flash-lite",
+  "empleado_id": "emp_04",
+  "empleado_nombre": "Miguel Ángel Toro",
+  "perfil": "comercial",
+  "dia": 2,
+  "turnos": [
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-08T22:48:49",
+      "pregunta": "Quillo, dime si me pueo pillá cuatro días de teletrabajo aquí en Sevilla, anda",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 0,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "¡Hola, Miguel Ángel! \n\nPara lo de trabajar desde Sevilla, echándole un vistazo a las normas, Bridge SA es una empresa con un enfoque de trabajo remoto en el que puedes desempeñar tus funciones desde tu país de contratación sin necesidad de avisar a diario [doc_rrhh_02]. \n\nComo estás ubicado en Sevilla, España, y tu modalidad es híbrida, ten en cuenta que el modelo general indica que los empleados en Madrid deben acudir presencialmente al coworking de referencia 2 días por semana [doc_rrhh_02]. Dado que estás en Sevilla, si te refieres a realizar tus jornadas de teletrabajo habituales desde allí, estás en tu ubicación de contratación. Si tu consulta se refiere a una situación especial o surge alguna duda sobre cómo aplicar esto a tu caso en Sevilla, puedes contactar con Onboarding [onboarding@bridgesa.example].\n\nFuentes: [doc_rrhh_02].",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02",
+        "doc_rrhh_01",
+        "doc_eng_01"
+      ],
+      "metricas": {
+        "elapsed_ms": 1308.72,
+        "prompt_tokens": 1865,
+        "output_tokens": 197,
+        "total_tokens": 2062
+      },
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-08T22:50:20",
+      "pregunta": "Mi arma, ¿y cómo me cuadro yo las vacaciones pa Semana Santa y El Rocío? Que eso en Sevilla va a misa, vamos, que es sagrao",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 2,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para solicitar las vacaciones, debes pedirlas a través de Factorial con al menos 5 días laborables de antelación, salvo que tengas una urgencia justificada [doc_rrhh_01, faq_04]. Además, ten en cuenta que no está permitido acumular más de 5 días sin consumir al cierre del año natural sin la aprobación de People [doc_rrhh_01].\n\nFuentes: [doc_rrhh_01], [faq_04].",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_01",
+        "doc_people_01"
+      ],
+      "metricas": {
+        "elapsed_ms": 798.55,
+        "prompt_tokens": 1997,
+        "output_tokens": 104,
+        "total_tokens": 2101
+      },
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-08T22:51:11",
+      "pregunta": "Quillo, que te hablo del Rocío y la Feria, ¿sabes? Que eso allí ya juega en otra liga, eso no es ni medio normal",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 4,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Para temas relacionados con días festivos locales específicos de Sevilla como el Rocío o la Feria, y cómo cuadrar esos permisos con el calendario laboral o de equipo, debes consultarlo directamente con tu manager, Ana Belén Prieto, en una sesión 1:1, ya que las prioridades y la organización del equipo se gestionan a través de él.",
+      "errores": null,
+      "docs_usados": [],
+      "metricas": {
+        "elapsed_ms": 875.27,
+        "prompt_tokens": 1682,
+        "output_tokens": 73,
+        "total_tokens": 1755
+      },
+      "evaluacion": null
+    }
+  ]
+}
