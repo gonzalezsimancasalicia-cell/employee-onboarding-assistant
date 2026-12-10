@@ -1,0 +1,96 @@
+{
+  "fecha": "2026-12-08T22:41:41",
+  "temperatura": 0.2,
+  "modo": "interactivo",
+  "modelo": "gemini-3.5-flash-lite",
+  "empleado_id": "emp_01",
+  "empleado_nombre": "Laura Méndez",
+  "perfil": "dev_junior",
+  "dia": 2,
+  "turnos": [
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-08T22:43:22",
+      "pregunta": "dis-me que fer quan em trobe malalta",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 0,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Hola Laura. Comprendo que quieras saber cómo proceder si te encuentras mal. \n\nDado que la documentación disponible no contiene información sobre bajas médicas y no dispongo de los detalles específicos en este momento, debes ponerte en contacto con RRHH y con tu manager, Carlos Ruiz. \n\nLos contactos disponibles son:\n- RRHH: rrhh@bridgesa.example\n- Onboarding: onboarding@bridgesa.example (si necesitas más ayuda)",
+      "errores": null,
+      "docs_usados": [],
+      "metricas": {
+        "elapsed_ms": 1258.68,
+        "prompt_tokens": 1192,
+        "output_tokens": 95,
+        "total_tokens": 1287
+      },
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-08T22:44:03",
+      "pregunta": "dis-me si tenim una mutualitat o un hospital o medique al que acudir",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 2,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Hola Laura. Sobre si disponemos de una mutualidad, un hospital o un médico al que acudir, la documentación actual no contiene información sobre este tema.\n\nDado que no dispongo de esa información en los documentos y no hay un destino claramente identificado para esta consulta específica, debes dirigirte a Onboarding para que puedan orientarte:\n\n- Onboarding: onboarding@bridgesa.example",
+      "errores": null,
+      "docs_usados": [],
+      "metricas": {
+        "elapsed_ms": 1168.99,
+        "prompt_tokens": 1353,
+        "output_tokens": 78,
+        "total_tokens": 1431
+      },
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-08T22:45:42",
+      "pregunta": "en què documente de benvinguda puc trobar això",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 4,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Hola Laura. \n\nLa consulta que formulas (\"en què documente de benvinguda puc trobar això\") es ambigua, ya que no especificas a qué tema exacto te refieres (\"això\"). \n\n¿Podrías aclararme a qué procedimiento o información concreta te refieres para poder indicarte el documento de bienvenida correcto?",
+      "errores": null,
+      "docs_usados": [],
+      "metricas": {
+        "elapsed_ms": 3857.88,
+        "prompt_tokens": 1489,
+        "output_tokens": 72,
+        "total_tokens": 1561
+      },
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-08T22:46:16",
+      "pregunta": "metge",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 6,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Hola Laura. \n\nSobre la consulta relativa al médico (\"metge\"), la documentación actual no contiene información sobre servicios médicos o mutualidades. \n\nDado que falta esta información en los documentos y no existe un destino claramente identificado para esta consulta específica, debes dirigirte a Onboarding para que puedan ayudarte:\n\n- Onboarding: onboarding@bridgesa.example",
+      "errores": null,
+      "docs_usados": [],
+      "metricas": {
+        "elapsed_ms": 905.81,
+        "prompt_tokens": 1609,
+        "output_tokens": 72,
+        "total_tokens": 1681
+      },
+      "evaluacion": null
+    }
+  ]
+}

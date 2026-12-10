@@ -1,0 +1,35 @@
+{
+  "fecha": "2026-12-08T20:56:05",
+  "temperatura": 0.2,
+  "modo": "interactivo",
+  "modelo": "gemini-3.6-flash",
+  "empleado_id": "emp_04",
+  "empleado_nombre": "Miguel Ángel Toro",
+  "perfil": "comercial",
+  "dia": 2,
+  "turnos": [
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-08T20:57:20",
+      "pregunta": "dime como puedo hablar con los cmpañeros de portugal porque hay un cliente que quieer que hagamos un trabajo en portugal",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 0,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "No dispongo en la documentación de información sobre el directorio o los canales específicos para contactar con los compañeros de Portugal. Al no haber un procedimiento documental específico para localizar a estos contactos, te derivo al equipo de **Onboarding** (**onboarding@bridgesa.example**) [doc_rrhh_02]. También puedes consultar con tu manager, **Ana Belén Prieto**, para la coordinación comercial de la propuesta.\n\nNo obstante, con respecto a la realización de trabajos en el extranjero, ten en cuenta las siguientes condiciones documentadas que te aplican:\n\n* **Trabajo en el extranjero:** Tu país de contratación es España (ubicación en Sevilla). Si la gestión con el cliente implica que trabajes desde Portugal por **más de 14 días consecutivos**, requerirás la aprobación previa de **RRHH** (**rrhh@bridgesa.example**) por implicaciones fiscales [doc_rrhh_02, faq_05].\n* **Modalidad de trabajo:** Al estar en tu país de contratación, puedes trabajar en remoto sin necesidad de avisar diariamente. La obligación de presencialidad documentada de 2 días a la semana aplica únicamente a empleados en modalidad híbrida en Madrid [doc_rrhh_02].",
+      "errores": null,
+      "docs_usados": [
+        "doc_rrhh_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 30483.12,
+        "prompt_tokens": 1481,
+        "output_tokens": 257,
+        "total_tokens": 4079
+      },
+      "evaluacion": null
+    }
+  ]
+}

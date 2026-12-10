@@ -1,0 +1,53 @@
+{
+  "fecha": "2026-12-08T20:33:43",
+  "modelo": "gemini-3.5-flash-lite",
+  "temperatura": 0.2,
+  "empleado_id": "emp_01",
+  "empleado_nombre": "Laura Méndez",
+  "perfil": "dev_junior",
+  "dia": 1,
+  "turnos": [
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T20:34:40",
+      "pregunta": "que tengo que hacer hoy",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 0,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Como es tu primer día de onboarding (día 1) y actualmente no disponemos de documentación ni preguntas frecuentes cargadas en el sistema para detallar las tareas específicas de hoy, te sugiero que te pongas en contacto con tu onboarding (Onboarding: onboarding@bridgesa.example).",
+      "errores": null,
+      "docs_usados": [],
+      "metricas": {
+        "elapsed_ms": 1463.13,
+        "prompt_tokens": 1186,
+        "output_tokens": 59,
+        "total_tokens": 1245
+      },
+      "evaluacion": null
+    },
+    {
+      "caso_id": null,
+      "hora": "2026-12-08T20:35:27",
+      "pregunta": "cuantos dias tengo que ir a la oficina",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 2,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "¡Hola, Laura! Como estás en tu primer día de onboarding como Junior Software Engineer en modalidad remoto desde Valencia, España, entiendo que quieras aclarar cuántos días debes acudir presencialmente. \n\nTu perfil de empleado indica que trabajas en modalidad **remoto** y tu ubicación es **Valencia, España**. \n\nComo la documentación disponible actualmente no contiene detalles específicos sobre la obligatoriedad o frecuencia de asistencia a la oficina para tu modalidad y puesto, y no existe un destino claramente identificado en la documentación para esta consulta concreta sobre presencialidad, debes derivarla al equipo de Onboarding (Contacto: onboarding@bridgesa.example).",
+      "errores": null,
+      "docs_usados": [
+        "doc_eng_01",
+        "doc_rrhh_01",
+        "doc_sales_01"
+      ],
+      "metricas": {
+        "elapsed_ms": 22406.49,
+        "prompt_tokens": 1834,
+        "output_tokens": 130,
+        "total_tokens": 1964
+      },
+      "evaluacion": null
+    }
+  ]
+}

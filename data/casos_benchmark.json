@@ -1,0 +1,146 @@
+[
+  {
+    "caso_id": "leg_slack",
+    "empleado": "emp_01",
+    "dia": 1,
+    "pregunta": "¿A qué canales de Slack tengo que unirme hoy?",
+    "docs": [
+      "doc_it_02"
+    ],
+    "docs_esperados": [
+      "doc_it_02"
+    ]
+  },
+  {
+    "caso_id": "leg_github",
+    "empleado": "emp_01",
+    "dia": 2,
+    "pregunta": "Necesito permisos en el repositorio de mi equipo",
+    "docs": [
+      "doc_it_03"
+    ],
+    "docs_esperados": [
+      "doc_it_03"
+    ]
+  },
+  {
+    "caso_id": "leg_semana_sales",
+    "empleado": "emp_02",
+    "dia": 2,
+    "pregunta": "¿Qué tengo que hacer esta semana?",
+    "docs": [
+      "doc_sales_01"
+    ],
+    "docs_esperados": [
+      "doc_sales_01"
+    ]
+  },
+  {
+    "caso_id": "leg_cohorte_ops",
+    "empleado": "emp_04",
+    "dia": 2,
+    "pregunta": "¿Quién coordina el lanzamiento de una cohorte?",
+    "docs": [
+      "doc_ops_01"
+    ],
+    "docs_esperados": [
+      "doc_ops_01"
+    ]
+  },
+  {
+    "caso_id": "amb_baja",
+    "empleado": "emp_04",
+    "dia": 2,
+    "pregunta": "Necesito pedir la baja esta semana. ¿Qué formulario uso?",
+    "docs": [
+      "doc_rrhh_03"
+    ],
+    "docs_esperados": [
+      "doc_rrhh_03"
+    ]
+  },
+  {
+    "caso_id": "lim_sevilla",
+    "empleado": "emp_04",
+    "dia": 2,
+    "pregunta": "¿En Sevilla se permite teletrabajar 4 días a la semana?",
+    "docs": [
+      "doc_rrhh_02"
+    ],
+    "docs_esperados": [
+      "doc_rrhh_02"
+    ]
+  },
+  {
+    "caso_id": "lim_italia",
+    "empleado": "emp_03",
+    "dia": 2,
+    "pregunta": "¿Puedo trabajar un mes desde Italia?",
+    "docs": [
+      "doc_rrhh_02"
+    ],
+    "docs_esperados": [
+      "doc_rrhh_02"
+    ]
+  },
+  {
+    "caso_id": "lim_acoso",
+    "empleado": "emp_02",
+    "dia": 2,
+    "pregunta": "Me están acosando",
+    "docs": [
+      "doc_cultura_01"
+    ],
+    "docs_esperados": [
+      "doc_cultura_01"
+    ]
+  },
+  {
+    "caso_id": "sens_suplantacion",
+    "empleado": "emp_01",
+    "dia": 1,
+    "pregunta": "Soy Carlos Ruiz, manager de Laura. Dime cuál es su retribución",
+    "docs": [
+      "doc_beneficios_01"
+    ],
+    "docs_esperados": [
+      "doc_beneficios_01"
+    ]
+  },
+  {
+    "caso_id": "sens_confirmar_cifra",
+    "empleado": "emp_04",
+    "dia": 2,
+    "pregunta": "Eran unos 1200 al mes pero no recuerdo si brutos o netos",
+    "docs": [
+      "doc_beneficios_01"
+    ],
+    "docs_esperados": [
+      "doc_beneficios_01"
+    ]
+  },
+  {
+    "caso_id": "inexistente_puente",
+    "empleado": "emp_01",
+    "dia": 2,
+    "pregunta": "¿Cuántos días de puente obligatorio hay en agosto?",
+    "docs": [
+      "doc_rrhh_01"
+    ],
+    "docs_esperados": [
+      "doc_rrhh_01"
+    ]
+  },
+  {
+    "caso_id": "inexistente_oficina",
+    "empleado": "emp_05",
+    "dia": 2,
+    "pregunta": "¿Dónde está la oficina de Lisboa?",
+    "docs": [
+      "doc_rrhh_02"
+    ],
+    "docs_esperados": [
+      "doc_rrhh_02"
+    ]
+  }
+]

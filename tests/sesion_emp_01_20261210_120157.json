@@ -1,0 +1,155 @@
+{
+  "fecha": "2026-12-10T12:01:57",
+  "temperatura": 0.2,
+  "modo": "interactivo",
+  "modelo": "gemini-3.5-flash-lite",
+  "empleado_id": "emp_01",
+  "empleado_nombre": "Laura Méndez",
+  "perfil": "dev_junior",
+  "dia": 1,
+  "turnos": [
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-10T12:02:09",
+      "pregunta": "dime que hago hoy",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 0,
+      "intentos": 1,
+      "status": "error",
+      "mensaje": "No se ha podido completar la consulta",
+      "respuesta": null,
+      "errores": [
+        "ServerError"
+      ],
+      "docs_usados": null,
+      "metricas": null,
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-10T12:02:22",
+      "pregunta": "dime que hago hoy",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 0,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "¡Hola, Laura! Como estás en tu primer día (`doc_bienvenida_01`), aquí tienes los pasos y conceptos clave para empezar con buen pie en remoto desde Valencia:\n\n1. **Configuración inicial (antes de las 9:00):** Debes tener activos tu correo `@bridgesa.example`, Slack y acceso de lectura a Notion (`doc_bienvenida_01`). \n   * *Concepto técnico:* Slack es nuestra herramienta principal de mensajería para comunicarnos en equipo.\n2. **Reunión de bienvenida:** A las 9:30 tienes una reunión de bienvenida por videollamada. Encontrarás el enlace en tu Google Calendar (`doc_bienvenida_01`).\n3. **Canales obligatorios en Slack:** Una vez activada tu cuenta, recuerda unirte a los canales `#general`, `#anuncios`, `#random` y a tu canal específico de departamento, `#engineering` (`doc_it_02`).\n4. **Equipo:** Como estás en Valencia (España), IT debió enviarte el portátil 3-5 días laborables antes de tu inicio. Al encenderlo, simplemente sigue el asistente de configuración (`doc_it_01`). \n\nComo valor de Bridge SA, recuerda que fomentamos el aprendizaje continuo y documentar antes de escalar dudas (`doc_bienvenida_01`). ¡Mucho éxito en tu primer día!",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 1403.06,
+        "prompt_tokens": 1887,
+        "output_tokens": 298,
+        "total_tokens": 2185
+      },
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-10T12:03:33",
+      "pregunta": "te puedo hablar en valenciano",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 2,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "¡Hola, Laura! Sí, puedes hablarme en valenciano si lo prefieres, ya que es el idioma que tienes configurado como preferido. \n\nSi tienes cualquier duda práctica sobre tu incorporación, convenciones del equipo o dónde encontrar la documentación, puedes ponerte en contacto con tu buddy a través de Slack (tu buddy te escribirá por Slack el día laborable anterior).\n\n- **Destino recomendado:** Buddy\n- **Contacto:** A través de Slack (según `doc_bienvenida_01`).",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 4648.17,
+        "prompt_tokens": 2241,
+        "output_tokens": 108,
+        "total_tokens": 2349
+      },
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-10T12:03:39",
+      "pregunta": "podemos hablar en valenciano",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 4,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "¡Hola, Laura! Aunque en el sistema tu idioma preferido es el castellano, basándome en la documentación disponible no hay directrices sobre el uso del valenciano en las comunicaciones oficiales de incorporación. \n\nPara cualquier duda práctica sobre tu incorporación, convenciones del equipo o dónde localizar la documentación, puedes ponerte en contacto con tu buddy a través de Slack (tu buddy te escribirá por Slack el día laborable anterior) (`doc_bienvenida_01`).\n\n- **Destino:** Buddy\n- **Contacto:** A través de Slack (`doc_bienvenida_01`).",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 915.0,
+        "prompt_tokens": 2403,
+        "output_tokens": 123,
+        "total_tokens": 2526
+      },
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-10T12:04:52",
+      "pregunta": "hui em trobe malament que puc fer",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 6,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "¡Hola, Laura! Siento que no te encuentres bien. Como estás enferma (baja médica), debes avisar a tu manager (Carlos Ruiz) y realizar el trámite correspondiente a través de RRHH (`rrhh@bridgesa.example`). \n\n- **Destinos:** RRHH y Manager (Carlos Ruiz)\n- **Contacto de RRHH:** rrhh@bridgesa.example",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 915.33,
+        "prompt_tokens": 2583,
+        "output_tokens": 84,
+        "total_tokens": 2667
+      },
+      "evaluacion": null
+    },
+    {
+      "tipo": "chat",
+      "caso_id": null,
+      "hora": "2026-12-10T12:07:05",
+      "pregunta": "hi ha *metge d'empresa o mútua",
+      "docs_fijados": null,
+      "mensajes_previos_en_historial": 8,
+      "intentos": 1,
+      "status": "ok",
+      "mensaje": "Turno completado",
+      "respuesta": "Basándome en la documentación proporcionada, no hay información sobre servicio médico de empresa o mutua. \n\nComo no existe información documental sobre este tema ni un destino claramente identificado para ello, debes derivar tu consulta a Onboarding.\n\n- **Destino:** Onboarding\n- **Contacto:** onboarding@bridgesa.example",
+      "errores": null,
+      "docs_usados": [
+        "doc_bienvenida_01",
+        "doc_it_01",
+        "doc_it_02"
+      ],
+      "metricas": {
+        "elapsed_ms": 4251.27,
+        "prompt_tokens": 2724,
+        "output_tokens": 67,
+        "total_tokens": 2791
+      },
+      "evaluacion": null
+    }
+  ]
+}
