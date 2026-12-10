@@ -177,6 +177,27 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
         # Buscamos los documentos relacionados con la pregunta
         docs, faq = seleccionar_contexto(mensaje, empleado, dia)
 
+        # Si la pregunta no recupera documentos, aprovechamos el historial
+        # para entender posibles continuaciones de la consulta anterior
+        if not docs and historial:
+            ultima_pregunta = next(
+                (
+                    turno["text"]
+                    for turno in reversed(historial)
+                    if turno.get("role") == "user" and turno.get("text")
+                ),
+                "",
+            )
+
+            if ultima_pregunta:
+                consulta_contextual = f"{ultima_pregunta} {mensaje}"
+
+                docs, faq = seleccionar_contexto(
+                    consulta_contextual,
+                    empleado,
+                    dia,
+                )
+
         docs = docs[:MAX_DOCS]
         faq = faq[:MAX_FAQ]
 
