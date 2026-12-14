@@ -22,21 +22,24 @@ Comandos dentro de la consola:
     /salir             termina
 
 MODO LOTE (repite una lista de casos, por ejemplo para el benchmark):
-    python tests/probar_chat.py --casos casos.json --solo-contexto     (no gasta cuota)
-    python tests/probar_chat.py --casos casos.json --limite 10
-    python tests/probar_chat.py --casos casos.json --modelo gemini-3.6-flash
+    python tests/probar_chat.py --casos tests/casos_selector.json --solo-contexto    (no gasta cuota)
+    python tests/probar_chat.py --casos tests/casos_benchmark.json --limite 10
+    python tests/probar_chat.py --casos tests/casos_benchmark.json --modelo gemini-3.6-flash
 
 MODO CRUCE (solo selector, no gasta cuota): repite cada caso con TODOS los
 empleados y varios dias, para ver si el acierto depende de quien pregunta:
-    python tests/probar_chat.py --casos casos_selector.json --todos-empleados
-    python tests/probar_chat.py --casos casos_selector.json --todos-empleados --dias 1,2,3,4,5
+    python tests/probar_chat.py --casos tests/casos_selector.json --todos-empleados
+    python tests/probar_chat.py --casos tests/casos_selector.json --todos-empleados --dias 1,2,3,4,5
 
 Formato de casos.json (lista):
     [
       {"caso_id": "lim_sevilla", "empleado": "emp_04", "dia": 2,
        "pregunta": "¿En Sevilla se permite teletrabajar 4 dias a la semana?",
-       "docs": ["doc_rrhh_02"],            (opcional: fija los documentos)
-       "docs_esperados": ["doc_rrhh_02"]}  (opcional: comprueba el selector)
+       "docs": ["doc_rrhh_02"],            (opcional: documentos que recibe el
+                                            modelo; salta el selector)
+       "docs_esperados": ["doc_rrhh_02"]}  (opcional, solo para probar el
+                                            selector con --solo-contexto o
+                                            --todos-empleados)
     ]
 Cada caso empieza con el historial vacio.
 """

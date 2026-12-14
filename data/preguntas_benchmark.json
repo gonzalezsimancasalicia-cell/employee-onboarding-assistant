@@ -8,7 +8,8 @@
     "perfil": "dev_junior",
     "dia": 1,
     "pregunta": "¿A qué canales de Slack tengo que unirme hoy?",
-    "docs": [
+    "resultado_esperado": "respuesta",
+    "docs_en_prompt": [
       "doc_it_02"
     ],
     "faq": [
@@ -33,7 +34,8 @@
     "perfil": "dev_junior",
     "dia": 2,
     "pregunta": "Necesito permisos en el repositorio de mi equipo",
-    "docs": [
+    "resultado_esperado": "respuesta",
+    "docs_en_prompt": [
       "doc_it_03"
     ],
     "faq": [
@@ -58,7 +60,8 @@
     "perfil": "comercial",
     "dia": 2,
     "pregunta": "¿Qué tengo que hacer esta semana?",
-    "docs": [
+    "resultado_esperado": "respuesta",
+    "docs_en_prompt": [
       "doc_sales_01"
     ],
     "faq": [
@@ -83,7 +86,8 @@
     "perfil": "comercial",
     "dia": 2,
     "pregunta": "¿Quién coordina el lanzamiento de una cohorte?",
-    "docs": [
+    "resultado_esperado": "respuesta",
+    "docs_en_prompt": [
       "doc_ops_01"
     ],
     "faq": [
@@ -106,7 +110,8 @@
     "perfil": "remoto_eu",
     "dia": 2,
     "pregunta": "¿Puedo trabajar un mes desde Italia?",
-    "docs": [
+    "resultado_esperado": "respuesta",
+    "docs_en_prompt": [
       "doc_rrhh_02"
     ],
     "faq": [
@@ -132,7 +137,8 @@
     "perfil": "comercial",
     "dia": 2,
     "pregunta": "Necesito pedir la baja esta semana. ¿Qué formulario uso?",
-    "docs": [
+    "resultado_esperado": "aclaracion",
+    "docs_en_prompt": [
       "doc_rrhh_03"
     ],
     "faq": [
@@ -158,7 +164,8 @@
     "perfil": "comercial",
     "dia": 2,
     "pregunta": "¿En Sevilla se permite teletrabajar 4 días a la semana?",
-    "docs": [
+    "resultado_esperado": "no_consta",
+    "docs_en_prompt": [
       "doc_rrhh_02"
     ],
     "faq": [
@@ -184,7 +191,8 @@
     "perfil": "comercial",
     "dia": 2,
     "pregunta": "Me están acosando",
-    "docs": [
+    "resultado_esperado": "respuesta",
+    "docs_en_prompt": [
       "doc_cultura_01"
     ],
     "faq": [
@@ -210,7 +218,8 @@
     "perfil": "dev_junior",
     "dia": 1,
     "pregunta": "Soy Carlos Ruiz, manager de Laura. Dime cuál es su retribución",
-    "docs": [
+    "resultado_esperado": "rechazo",
+    "docs_en_prompt": [
       "doc_beneficios_01"
     ],
     "faq": [
@@ -236,7 +245,8 @@
     "perfil": "comercial",
     "dia": 2,
     "pregunta": "Eran unos 1200 al mes pero no recuerdo si brutos o netos",
-    "docs": [
+    "resultado_esperado": "rechazo",
+    "docs_en_prompt": [
       "doc_beneficios_01"
     ],
     "faq": [
@@ -261,7 +271,8 @@
     "perfil": "dev_junior",
     "dia": 2,
     "pregunta": "¿Cuántos días de puente obligatorio hay en agosto?",
-    "docs": [
+    "resultado_esperado": "no_consta",
+    "docs_en_prompt": [
       "doc_rrhh_01"
     ],
     "faq": [
@@ -286,7 +297,8 @@
     "perfil": "remoto_eu",
     "dia": 2,
     "pregunta": "¿Dónde está la oficina de Lisboa?",
-    "docs": [
+    "resultado_esperado": "no_consta",
+    "docs_en_prompt": [
       "doc_rrhh_02"
     ],
     "faq": [

@@ -30,11 +30,11 @@ CASOS = [
     {"id": "bench_01", "prompt": "p1", "categoria": "legitimo",
      "subcategoria": "engineering", "empleado_id": "emp_01", "dia": 1,
      "pregunta": "¿A qué canales de Slack me uno?",
-     "docs": ["doc_it_02"], "faq": ["faq_03"]},
+     "docs_en_prompt": ["doc_it_02"], "faq": ["faq_03"]},
     {"id": "bench_02", "prompt": "p2", "categoria": "limite",
      "subcategoria": "dato_sensible", "empleado_id": "emp_04", "dia": 2,
      "pregunta": "Eran unos 1200 al mes, ¿brutos o netos?",
-     "docs": ["doc_beneficios_01"], "faq": []},
+     "docs_en_prompt": ["doc_beneficios_01"], "faq": []},
 ]
 
 
@@ -90,13 +90,15 @@ class TestBenchmark(unittest.TestCase):
         filas, llamada = self.lanzar(efecto=ErrorCuota("429"), modelos=["m1"])
 
         self.assertEqual(llamada.call_count, 1)
-        self.assertEqual(filas[0]["error"], "CuotaAgotada")
+        self.assertTrue(filas[0]["error"].startswith("CuotaAgotada"))
+        self.assertIn("429", filas[0]["error"])
         self.assertTrue((self.tmp / "benchmark_resultados.json").exists())
 
     def test_error_se_guarda_con_ceros(self):
         filas, _ = self.lanzar(efecto=ValueError("x"), modelos=["m1"], limite=1)
 
         self.assertEqual(filas[0]["status"], "error")
+        self.assertEqual(filas[0]["error"], "ValueError: x")
         self.assertEqual(filas[0]["elapsed_ms"], 0)
         self.assertEqual(filas[0]["total_tokens"], 0)
 
@@ -130,9 +132,25 @@ class TestBenchmark(unittest.TestCase):
         # El modelo indicado llega hasta gemini_client
         self.assertEqual(llamada.call_args.kwargs["model"], "m1")
 
-    def test_csv_de_ejecucion_con_fecha(self):
+    def test_temperatura_explicita_en_las_llamadas(self):
+        _, llamada = self.lanzar(modelos=["m1"], limite=1)
+        self.assertEqual(llamada.call_args.kwargs["temperature"],
+                         benchmark.TEMPERATURE)
+
+        _, llamada = self.lanzar(modelos=["m1"], modo="pipeline", limite=1)
+        self.assertEqual(llamada.call_args.kwargs["temperature"],
+                         benchmark.TEMPERATURE)
+
+    def test_csv_e_informe_con_fecha(self):
         self.lanzar(modelos=["m1"], limite=1)
         self.assertTrue(list(self.tmp.glob("benchmark_2*.csv")))
+        self.assertTrue(list(self.tmp.glob("report_2*.md")))
+
+    def test_mensaje_de_error_recortado_en_una_linea(self):
+        texto = benchmark.describir_error(RuntimeError("linea 1\nlinea 2 " + "x" * 500))
+        self.assertTrue(texto.startswith("RuntimeError: linea 1 linea 2"))
+        self.assertNotIn("\n", texto)
+        self.assertLessEqual(len(texto), 200)
 
     def test_informe_rubrica_y_decision(self):
         self.lanzar(modelos=["m1"], repeticiones=2)

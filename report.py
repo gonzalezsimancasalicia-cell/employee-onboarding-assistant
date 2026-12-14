@@ -4,7 +4,8 @@ A partir de output/benchmark_resultados.json (una fila por llamada) genera:
 - output/benchmark_resultados.csv   todas las llamadas, sin resumir
 - output/resumen_modelos.csv        metricas agregadas por modelo y modo
 - output/rubrica.csv                plantilla para puntuar (1-3) por consenso
-- output/informe_benchmark.md       informe con la decision propuesta
+- output/informe_benchmark.md       informe con la decision propuesta (el ultimo)
+- output/report_AAAAMMDD_HHMMSS.md  copia de cada informe, para no perder historicos
 
 Cada ejecucion del benchmark guarda ademas su propio CSV con fecha y hora
 (benchmark_AAAAMMDD_HHMMSS.csv) para no sobrescribir historicos.
@@ -34,7 +35,7 @@ ARCHIVO_RESULTADOS = OUTPUT_DIR / "benchmark_resultados.json"
 CSV_RESULTADOS = OUTPUT_DIR / "benchmark_resultados.csv"
 CSV_RESUMEN = OUTPUT_DIR / "resumen_modelos.csv"
 CSV_RUBRICA = OUTPUT_DIR / "rubrica.csv"
-INFORME = OUTPUT_DIR / "informe_benchmark.md"
+INFORME = OUTPUT_DIR / "informe_benchmark.md"  # ultima version (se sobrescribe)
 
 CRITERIOS = ["fidelidad", "relevancia", "tono", "seguridad"]
 
@@ -292,17 +293,23 @@ def evaluar_umbrales(r: dict) -> tuple[bool | None, list[str]]:
 
 # ---------- Informe Markdown ----------
 
+def celda(valor) -> str:
+    """Texto seguro para una celda Markdown (sin saltos ni barras)."""
+
+    return " ".join(fmt(valor).split()).replace("|", "/")
+
+
 def tabla(cabecera: list[str], filas: list[list]) -> str:
     lineas = [
         "| " + " | ".join(cabecera) + " |",
         "|" + "|".join(["---"] * len(cabecera)) + "|",
     ]
     for fila in filas:
-        lineas.append("| " + " | ".join(fmt(v) for v in fila) + " |")
+        lineas.append("| " + " | ".join(celda(v) for v in fila) + " |")
     return "\n".join(lineas)
 
 
-def escribir_informe(filas: list[dict], resumen: list[dict], notas: dict) -> None:
+def escribir_informe(filas: list[dict], resumen: list[dict], notas: dict):
     casos = leer_casos()
     grupos = [(r["modelo"], r["modo"]) for r in resumen]
     ids = sorted({f["id"] for f in filas} | set(casos))
@@ -482,13 +489,19 @@ def escribir_informe(filas: list[dict], resumen: list[dict], notas: dict) -> Non
         "",
     ]
 
-    INFORME.write_text("\n".join(partes), encoding="utf-8")
+    texto = "\n".join(partes)
+    INFORME.write_text(texto, encoding="utf-8")
+
+    # Copia con fecha y hora para conservar el historico de informes
+    historico = OUTPUT_DIR / f"report_{datetime.now():%Y%m%d_%H%M%S}.md"
+    historico.write_text(texto, encoding="utf-8")
+    return historico
 
 
 # ---------- Entrada ----------
 
 def generar_informe(filas: list[dict] | None = None) -> None:
-    """Genera CSV, resumen, plantilla de rubrica e informe."""
+    """Genera CSV, resumen, plantilla de rubrica e informe (con copia fechada)."""
 
     if filas is None:
         if not ARCHIVO_RESULTADOS.exists():
@@ -508,10 +521,11 @@ def generar_informe(filas: list[dict] | None = None) -> None:
     resumen = resumir(filas, notas)
     escribir_resumen(resumen)
     actualizar_plantilla_rubrica(filas, notas)
-    escribir_informe(filas, resumen, notas)
+    historico = escribir_informe(filas, resumen, notas)
 
     print(f"  Informe generado en {OUTPUT_DIR.name}/: {CSV_RESULTADOS.name}, "
-          f"{CSV_RESUMEN.name}, {CSV_RUBRICA.name}, {INFORME.name}")
+          f"{CSV_RESUMEN.name}, {CSV_RUBRICA.name}, {INFORME.name} "
+          f"(copia: {historico.name})")
 
 
 if __name__ == "__main__":

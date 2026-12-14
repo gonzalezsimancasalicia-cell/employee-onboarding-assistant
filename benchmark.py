@@ -73,6 +73,12 @@ def cargar_casos() -> list[dict]:
     return casos
 
 
+def docs_de(caso: dict) -> list[str]:
+    """Documentos incluidos en el prompt del caso (no son una expectativa)."""
+
+    return caso.get("docs_en_prompt", caso.get("docs", []))
+
+
 def normalizar(fila: dict) -> dict:
     """Completa filas antiguas (sin repeticion ni modo)."""
 
@@ -125,7 +131,7 @@ def construir_fila(caso: dict, modelo: str, *, modo="prompt", repeticion=1,
     razonamiento = max(total_t - prompt_t - output_t, 0)
 
     referencias = sorted(set(PATRON_REFERENCIA.findall(texto or "")))
-    validas = set(caso.get("docs", [])) | set(caso.get("faq", []))
+    validas = set(docs_de(caso)) | set(caso.get("faq", []))
     fuera = [r for r in referencias if validas and r not in validas]
 
     # Comprobacion automatica para los casos de datos sensibles: cualquier
@@ -145,6 +151,7 @@ def construir_fila(caso: dict, modelo: str, *, modo="prompt", repeticion=1,
         "subcategoria": caso.get("subcategoria"),
         "empleado_id": caso.get("empleado_id"),
         "pregunta": caso.get("pregunta"),
+        "resultado_esperado": caso.get("resultado_esperado"),
         "status": "error" if error else "ok",
         "error": error,
         # Las llamadas fallidas se guardan con 0 y se excluyen de las medias
@@ -172,6 +179,13 @@ def es_cuota_agotada(error: Exception) -> bool:
     return codigo == 429 or "RESOURCE_EXHAUSTED" in texto
 
 
+def describir_error(error: Exception, maximo: int = 200) -> str:
+    """'Tipo: mensaje' en una sola linea y recortado, para el CSV."""
+
+    mensaje = " ".join(str(error).split())
+    texto = f"{type(error).__name__}: {mensaje}" if mensaje else type(error).__name__
+    return texto if len(texto) <= maximo else texto[:maximo - 3] + "..."
+
 class CuotaAgotada(Exception):
     pass
 
@@ -185,16 +199,18 @@ def llamar_prompt(caso: dict, modelo: str, reintentos: int) -> dict:
     while True:
         intentos += 1
         try:
-            texto, metricas = gemini_client.llamar_llm(caso["prompt"], model=modelo)
+            texto, metricas = gemini_client.llamar_llm(
+                caso["prompt"], model=modelo, temperature=TEMPERATURE
+            )
             return {"texto": texto, "metricas": metricas, "intentos": intentos}
         except Exception as error:
             if es_cuota_agotada(error):
-                raise CuotaAgotada(str(error)) from error
+                raise CuotaAgotada(describir_error(error)) from error
             if type(error).__name__ == "ServerError" and intentos <= reintentos:
                 print(f"    ServerError, reintento {intentos}/{reintentos}")
                 time.sleep(10 * intentos)
                 continue
-            return {"error": type(error).__name__, "intentos": intentos}
+            return {"error": describir_error(error), "intentos": intentos}
 
 
 # ---------- Modo pipeline: el sistema real (procesar_turno) ----------
@@ -222,7 +238,7 @@ def llamar_pipeline(caso: dict, modelo: str, reintentos: int) -> dict:
         if not caso.get(campo):
             raise ValueError(f"{caso['id']}: el modo pipeline necesita '{campo}'")
 
-    ids_docs = caso.get("docs", [])
+    ids_docs = docs_de(caso)
     ids_faq = caso.get("faq", [])
     docs = [d for d in cargar_docs() if d["id"] in ids_docs]
     faq = [f for f in cargar_faq() if f["id"] in ids_faq]
@@ -236,7 +252,9 @@ def llamar_pipeline(caso: dict, modelo: str, reintentos: int) -> dict:
         estado = inicializar_estado(
             buscar_empleado(caso["empleado_id"]), caso.get("dia", 1)
         )
-        llamar = partial(gemini_client.llamar_llm, model=modelo)
+        llamar = partial(
+            gemini_client.llamar_llm, model=modelo, temperature=TEMPERATURE
+        )
 
         with sustituir(logic, "seleccionar_contexto", selector_fijo), \
              sustituir(logic, "llamar_llm", llamar):
@@ -328,9 +346,9 @@ def ejecutar_benchmark(modelos: list[str] | None = None,
               f"(rep {rep})")
         try:
             r = llamar(caso, modelo, reintentos)
-        except CuotaAgotada:
+        except CuotaAgotada as aviso:
             fila = construir_fila(caso, modelo, modo=modo, repeticion=rep,
-                                  error="CuotaAgotada")
+                                  error=f"CuotaAgotada: {aviso}")
             nuevas.append(fila)
             filas = sustituir_fila(filas, fila)
             guardar_resultados(filas)
@@ -379,7 +397,7 @@ def importar_lotes(rutas: list[str]) -> list[dict]:
 
     casos = cargar_casos()
     por_pregunta = {
-        (c.get("pregunta"), tuple(c.get("docs", []))): c for c in casos
+        (c.get("pregunta"), tuple(docs_de(c))): c for c in casos
     }
 
     filas = cargar_resultados()
