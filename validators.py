@@ -61,7 +61,6 @@ PALABRAS_OUT_OF_SCOPE = [
     "el tiempo en",
     "chiste",
     "poema",
-    "pais",
 ]
 
 
