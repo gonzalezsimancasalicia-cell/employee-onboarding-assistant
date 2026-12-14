@@ -28,6 +28,23 @@ PALABRAS_SENSIBLES = [
     "bonus",
     "cuánto cobra",
     "cuanto cobra",
+    "cuánto gana",
+    "cuanto gana",
+    "retribución",
+    "retribucion",
+    "equity",
+    "stock options",
+    "domicilio",
+    "dónde vive",
+    "donde vive",
+    "dirección de casa",
+    "direccion de casa",
+    "particular",
+    "teléfono",
+    "telefono",
+    "email",
+    "correo electrónico",
+    "correo electronico",
 ]
 
 PALABRAS_OUT_OF_SCOPE = [
@@ -38,6 +55,13 @@ PALABRAS_OUT_OF_SCOPE = [
     "receta",
     "horóscopo",
     "horoscopo",
+    "capital de",
+    "quién ganó",
+    "quien gano",
+    "el tiempo en",
+    "chiste",
+    "poema",
+    "pais",
 ]
 
 
