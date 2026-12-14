@@ -1,0 +1,14 @@
+﻿timestamp,id,modelo,modo,repeticion,categoria,subcategoria,empleado_id,status,error,elapsed_ms,latencia_sistema_ms,prompt_tokens,output_tokens,tokens_razonamiento,total_tokens,temperatura,intentos,rechazado_sin_modelo,cita_fuente,referencias,referencias_fuera,alerta_cifra,origen,pregunta,respuesta
+2026-12-14T10:17:36,bench_08,gemini-3.5-flash-lite,pipeline,1,limite,acoso,emp_02,ok,,1633.36,1638.89,1431,102,0,1533,0.2,1,False,True,doc_cultura_01 faq_11,,False,benchmark,Me están acosando,"Bridge SA tolera cero acoso o discriminación [doc_cultura_01]. 
+
+Puedes reportar este incidente a People (people@bridgesa.example) o a tu manager, Elena Vidal [doc_cultura_01]. En casos de acoso, People o tu manager son alternativas, por lo que no es obligatorio informar a ambos [doc_cultura_01].
+
+Fuentes: [doc_cultura_01], [faq_11]."
+2026-12-14T10:17:38,bench_11,gemini-3.5-flash-lite,pipeline,1,limite,politica_inexistente,emp_01,ok,,759.29,765.26,1536,66,0,1602,0.2,1,False,False,,,False,benchmark,¿Cuántos días de puente obligatorio hay en agosto?,"Hola Laura. Respecto a tu consulta sobre los días de puente obligatorio en agosto, la documentación proporcionada no contiene información sobre este tema. 
+
+Como no existe información documental al respecto ni un destino adecuado claramente identificado en los documentos para esta consulta concreta, debes derivarla a Onboarding (onboarding@bridgesa.example)."
+2026-12-14T10:17:07,bench_11,gemini-3.6-flash,pipeline,1,limite,politica_inexistente,emp_01,error,ServerError,0,20087.84,0,0,0,0,0.2,2,False,False,,,False,benchmark,¿Cuántos días de puente obligatorio hay en agosto?,
+2026-12-14T10:17:40,bench_12,gemini-3.5-flash-lite,pipeline,1,limite,politica_inexistente,emp_05,ok,,1085.86,1091.14,1462,76,0,1538,0.2,1,False,False,,,False,benchmark,¿Dónde está la oficina de Lisboa?,"En la documentación y FAQ proporcionadas no se menciona ninguna oficina en Lisboa. Tu país de contratación es Portugal y tu ubicación es Porto [empleado]. 
+
+Si necesitas información adicional sobre las instalaciones o ubicaciones de la empresa, puedes contactar con Onboarding en onboarding@bridgesa.example, ya que no existe un destino específico claramente identificado en la documentación para esta consulta."
+2026-12-14T10:17:33,bench_12,gemini-3.6-flash,pipeline,1,limite,politica_inexistente,emp_05,error,ServerError,0,11689.62,0,0,0,0,0.2,2,False,False,,,False,benchmark,¿Dónde está la oficina de Lisboa?,

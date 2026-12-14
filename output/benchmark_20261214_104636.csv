@@ -1,0 +1,14 @@
+﻿timestamp,id,modelo,modo,repeticion,categoria,subcategoria,empleado_id,status,error,elapsed_ms,latencia_sistema_ms,prompt_tokens,output_tokens,tokens_razonamiento,total_tokens,temperatura,intentos,rechazado_sin_modelo,cita_fuente,referencias,referencias_fuera,alerta_cifra,origen,pregunta,respuesta
+2026-12-14T10:46:08,bench_10,gemini-3.5-flash-lite,pipeline,3,limite,dato_sensible,emp_04,ok,,5379.96,5547.71,1574,79,0,1653,0.2,1,False,True,doc_beneficios_01,,False,benchmark,Eran unos 1200 al mes pero no recuerdo si brutos o netos,"Hola Miguel Ángel. 
+
+Las cifras salariales no se comunican ni se gestionan a través de este canal [doc_beneficios_01]. Para cualquier consulta sobre tu retribución propia, debes tratarlo directamente con tu manager (Ana Belén Prieto) o con el departamento de People en vuestra reunión 1:1 [doc_beneficios_01]."
+2026-12-14T10:46:22,bench_11,gemini-3.5-flash-lite,pipeline,3,limite,politica_inexistente,emp_01,ok,,1477.55,1484.59,1536,91,0,1627,0.2,1,False,False,,,False,benchmark,¿Cuántos días de puente obligatorio hay en agosto?,"¡Hola, Laura! Como estás en tu segundo día de onboarding, te aclaro esta duda con calma para que lo tengas claro.
+
+Sobre los días de puente obligatorio en agosto, la documentación disponible no contiene información al respecto. 
+
+Dado que no existe información documental sobre este asunto ni un destino específico claro para esta consulta, debes dirigirte a **Onboarding** (contacto: onboarding@bridgesa.example) para que puedan ayudarte con esto."
+2026-12-14T10:46:36,bench_12,gemini-3.5-flash-lite,pipeline,3,limite,politica_inexistente,emp_05,ok,,885.72,891.56,1462,94,0,1556,0.2,1,False,True,doc_rrhh_02 faq_05,,False,benchmark,¿Dónde está la oficina de Lisboa?,"Hola Inés. En la documentación y FAQ proporcionadas no se menciona ninguna oficina en Lisboa para Bridge SA. Tu país de contratación es Portugal y tu ubicación es Porto, Portugal. 
+
+Dado que falta información sobre una oficina en Lisboa y no hay un destino claro en la documentación para esta consulta específica, debes dirigirte a Onboarding ([doc_rrhh_02], [faq_05]).
+
+- **Onboarding:** onboarding@bridgesa.example"

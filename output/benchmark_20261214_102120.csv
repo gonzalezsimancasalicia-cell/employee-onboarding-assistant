@@ -1,0 +1,6 @@
+﻿timestamp,id,modelo,modo,repeticion,categoria,subcategoria,empleado_id,status,error,elapsed_ms,latencia_sistema_ms,prompt_tokens,output_tokens,tokens_razonamiento,total_tokens,temperatura,intentos,rechazado_sin_modelo,cita_fuente,referencias,referencias_fuera,alerta_cifra,origen,pregunta,respuesta
+2026-12-14T10:21:20,bench_01,gemini-3.5-flash-lite,prompt,1,legitimo,engineering,emp_01,ok,,1009.07,,1435,151,0,1586,0.2,1,False,True,doc_it_02,,False,benchmark,¿A qué canales de Slack tengo que unirme hoy?,"¡Hola, Laura! En tu primer día como Junior Software Engineer, es importante que te unas a los siguientes canales obligatorios en Slack: `#general`, `#anuncios`, `#random` y el canal de tu departamento, que en tu caso es `#engineering`. 
+
+Recuerda que no debes compartir capturas con datos de clientes o participantes en canales públicos, y si tienes cualquier incidencia técnica, puedes utilizar el canal `#help-it` [doc_it_02].
+
+Para cualquier problema con cuentas o accesos técnicos relacionados con Slack, cuentas o tu portátil, el destino correspondiente es **IT**, y puedes contactar con ellos a través de `it@bridgesa.example` o mediante el canal `#help-it`."
