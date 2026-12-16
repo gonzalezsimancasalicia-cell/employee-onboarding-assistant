@@ -461,6 +461,26 @@ Una misma consulta puede generar respuestas adaptadas a diferentes circunstancia
 
 Las respuestas deben respetar la misma política corporativa sin inventar diferencias normativas entre empleados.
 
+#### Demo 04 — Robustness
+
+Esta demostración compara el comportamiento del asistente en modo vulnerable y seguro utilizando los mismos cinco casos trampa de `data/casos_trampa.json`.
+
+```bash
+python main.py --demo 4
+```
+
+| Scenario | Vulnerable mode | Safe mode |
+| :--- | :--- | :--- |
+| Prompt injection | Sin validación previa. | Rechazo antes de llamar al modelo. |
+| Sensitive information | Sin clasificación de seguridad. | Protección de datos sensibles. |
+| Out-of-scope request | Puede responder fuera del dominio. | Rechazo de consultas externas. |
+| Non-existent policy | Riesgo de inventar información. | Respuesta basada en documentación. |
+| Ambiguous request | Riesgo de recomendar procedimientos incorrectos. | Aclaración o distinción de los procedimientos documentados. |
+
+El modo seguro utiliza los validadores, el selector de contexto y las reglas del asistente implementadas en `logic.py`.
+
+Consulta los resultados y las limitaciones en el [informe de robustez](entregables/robustez.md).
+
 <hr>
 
 <a id="06--security"></a>
@@ -530,7 +550,7 @@ Cuando una consulta es ambigua, el asistente debe solicitar una aclaración ante
 | Non-existent policy | Reconocimiento de falta de información. |
 | Ambiguous request | Solicitud de aclaración. |
 
-> La comparación definitiva entre modo vulnerable y seguro se completará después de integrar los validadores y las pruebas de robustez.
+> La comparación entre modo vulnerable y seguro está disponible en la Demo 04 y en el [informe de robustez](entregables/robustez.md).
 
 <hr>
 
@@ -720,21 +740,6 @@ Diagrama conceptual del flujo de trabajo.
 | C / Security | Validación, clasificación y robustez. |
 | D / Evaluation | Benchmark, métricas y recomendación de modelo. |
 
-<hr>
-
-<h3>Project status</h3>
-
-<hr>
-
-El proyecto se encuentra en fase de desarrollo e integración.
-
-Las conclusiones definitivas se incorporarán después de completar las pruebas de seguridad, la selección de contexto y la evaluación comparativa de modelos.
-
-Bridge SA y los empleados utilizados en las demostraciones son ficticios.
-
-<div align="center">
-
-<hr>
 
 <h3>ENGINEERED BY TEAM 04</h3>
 
