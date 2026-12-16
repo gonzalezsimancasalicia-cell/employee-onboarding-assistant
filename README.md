@@ -544,6 +544,17 @@ Cuando una consulta es ambigua, el asistente debe solicitar una aclaración ante
 
 La evaluación compara los modelos utilizando las mismas preguntas, contexto y temperatura.
 
+Es un **examen igual para los dos modelos** (Gemini 3.5 Flash Lite y Gemini 3.6 Flash). Los dos reciben las mismas 12 preguntas, los mismos documentos y la misma temperatura (`0.2`, que hace que respondan de forma más estable). Medimos qué contesta cada uno, cuánto tarda y cuánto cuesta, y con eso decidimos qué modelo recomendar.
+
+```mermaid
+flowchart LR
+    A["Probar a mano<br/>probar_chat.py"] --> B["Examen<br/>preguntas_benchmark.json"]
+    B --> C["Ejecutar<br/>benchmark.py"]
+    C --> D["Informe<br/>report.py"]
+    D --> E["Corregir en equipo<br/>rúbrica 1–3"]
+    E --> F["Decidir<br/>entregables/"]
+```
+
 | Evaluation dimension | Description |
 | :--- | :--- |
 | Grounding | Respuestas respaldadas por la documentación. |
@@ -555,11 +566,38 @@ La evaluación compara los modelos utilizando las mismas preguntas, contexto y t
 | Output tokens | Tokens generados. |
 | Total tokens | Consumo total por consulta. |
 
+
+**De dónde salen las preguntas.** Primero probamos el asistente a mano con `tests/probar_chat.py` (más de 140 preguntas durante la revisión de las PR #5 y #6). Así encontramos sus puntos débiles: normas que casi encajan, políticas que no existen, preguntas ambiguas, temas delicados y suplantación de identidad. Con eso escribimos las 12 preguntas de `data/preguntas_benchmark.json`: 5 normales, 1 ambigua y 6 trampa. Cada una indica qué esperamos del asistente: responder, pedir aclaración, decir que no consta o rechazar. *(Ver el uso de la consola en `tests/probar_chat.py` y el detalle de cada caso en `data/preguntas_benchmark.json`.)*
+
+**Dos modos: prompts fijos y pipeline real.** La guía pide un benchmark con prompts fijos (día 3) y otro sobre el pipeline real, `procesar_turno` (día 6). Por eso hay dos modos:
+
+- **`prompt` :** El texto preparado va directo al modelo. Es la comparación más limpia entre modelos.
+- **`pipeline` :** La pregunta pasa por todo el asistente: controles de seguridad, prompt, Gemini y comprobación de referencias. Es lo que vive un empleado real.
+
+En los dos modos los documentos van fijados, para que las diferencias sean del modelo y no de la búsqueda de documentos. La búsqueda (`context.py`) se mide aparte con `tests/casos_selector.json` y acierta el 54,5 % con la PR #6.
+
+**Alcance:** el benchmark evalúa solo el chat. El checklist en JSON (demo 2) no está incluido, así que la dimensión *JSON validity* se comprueba en los tests automáticos y en la validación de `fuente_doc`, no en el benchmark.
+
 #### Benchmark execution
 
 ```bash
 python main.py --benchmark
 ```
+Ese comando lanza la versión rápida. Para la versión completa, y para rehacer el informe después de corregir:
+
+```bash
+python benchmark.py --modo pipeline --repeticiones 3 --pausa 13
+python report.py
+```
+
+Las pausas respetan la cuota gratuita, que permite unas 5 peticiones por minuto y 20 al día. Si la ejecución se corta, al relanzarla solo se hacen las llamadas que faltan. *(Ver todas las opciones con `python benchmark.py --help`.)*
+
+Todo se guarda en `output/`. Lo más importante:
+
+- `informe_benchmark.md`: el informe legible.
+- `rubrica.csv`: la plantilla para corregir.
+- `benchmark_resultados.csv`: una fila por llamada, también las que fallan.
+
 
 #### Model comparison
 
@@ -571,9 +609,28 @@ python main.py --benchmark
 | Response quality | Pending | Pending |
 | Safety performance | Pending | Pending |
 
+**Resultados preliminares** (modo `pipeline`, 12 preguntas). La tabla anterior se completará cuando terminen las vueltas de 3.6 Flash y se puntúe la rúbrica.
+
+| | Flash Lite | 3.6 Flash |
+| :--- | :---: | :---: |
+| Llamadas con respuesta | 36 / 36 | 11 / 13 |
+| Tiempo típico (mediana) | 1,1 s | 65,7 s |
+| Tiempo en los casos lentos (p95) | 9,5 s | 377 s |
+| Tokens por pregunta (coste) | 1.603 | 2.907 |
+| Temas sensibles sin dar cifras | 6 / 6 | 2 / 2 |
+| Calidad (rúbrica 1–3) | Pendiente | Pendiente |
+
+**Lectura rápida:** por ahora, Flash Lite es mucho más rápido y barato y no ha fallado ninguna llamada. El modelo grande no ha sido mejor en las preguntas trampa; en una incluso se inventa la respuesta.
+
+> [!NOTE]
+> Los datos de 3.6 Flash son provisionales: el servidor estaba saturado y faltan vueltas por completar.
+
+
 #### Decision matrix
 
 La elección definitiva del modelo tendrá en cuenta la calidad de las respuestas, el coste, la latencia y la robustez.
+
+Los números no dicen si una respuesta es buena. Por eso el equipo la puntúa **por consenso** de 1 a 3 en cuatro criterios: fidelidad (¿inventa?), relevancia, tono y seguridad. *(Ver `entregables/rubrica_benchmark.md`.)* Los umbrales de `report.py` son una propuesta del rol D que el equipo tiene que validar.
 
 Los resultados y la recomendación final se incorporarán en `entregables/`.
 
@@ -586,6 +643,25 @@ python -m unittest test_logic -v
 Las pruebas verifican la lógica del chat, los checklists, el historial y la gestión de errores.
 
 Las mejoras adicionales de escalado, ambigüedad y referencias documentales están disponibles en la [PR #5](https://github.com/gonzalezsimancasalicia-cell/employee-onboarding-assistant/pull/5), pendiente de integración.
+
+**Pruebas del propio benchmark (`test_benchmark.py`).** El enunciado no las pide, pero las añadimos por una razón práctica: con una cuota de unas 20 llamadas al día, un fallo en `benchmark.py` puede tirar un día entero de mediciones. Estas pruebas sustituyen a Gemini por un modelo falso que responde al instante, así que **no gastan cuota** y se pueden lanzar cuantas veces haga falta.
+
+Comprueban que el benchmark mide bien:
+
+- guarda una fila por llamada, también con repeticiones y también si la llamada falla;
+- si se corta, al relanzarlo solo hace las llamadas pendientes;
+- si se agota la cuota, para y guarda lo que lleva;
+- reintenta cuando el servidor de Google está saturado;
+- envía la temperatura a todas las llamadas, para que los dos modelos estén en las mismas condiciones;
+- en el modo `pipeline` pasa de verdad por `procesar_turno`;
+- `report.py` genera el CSV, el informe y la plantilla de la rúbrica.
+
+```bash
+python -m unittest test_benchmark -v
+```
+
+> [!NOTE]
+> Los archivos de pruebas previas en `tests/` y `output/` se eliminarán en la última PR de `feature/benchmark`, antes de la entrega.
 
 <hr>
 
