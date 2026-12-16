@@ -15,3 +15,8 @@ __pycache__/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Tests y output previos
+tests/*.json
+output/benchmark_2*.csv
+output/report_*.md
