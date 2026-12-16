@@ -4,7 +4,7 @@ import json
 import re
 import unicodedata
 
-from config import MAX_HISTORY, MAX_DOCS, MAX_FAQ
+from config import MAX_HISTORY, MAX_DOCS, MAX_FAQ, CONTACTOS
 from context import seleccionar_contexto, cargar_docs
 from gemini_client import llamar_llm
 from prompts import construir_prompt_chat, construir_prompt_checklist
@@ -121,12 +121,23 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
     if categoria != "ok":
 
         if categoria == "sensitive":
-            texto = (
-                "No puedo proporcionar cifras salariales, bonus, equity "
-                "ni datos privados de otros empleados. "
-                "Si tu consulta es sobre tu propia retribucion, "
-                "consultalo en un 1:1 con tu manager o People."
-            )
+            if re.search(
+                r"\b(?:acoso|hostig\w*|amedrent\w*|intimid\w*)\b",
+                mensaje.lower(),
+            ):
+                texto = (
+                    "Si estas sufriendo acoso o intimidacion laboral, "
+                    f"contacta directamente con People ({CONTACTOS['people']}). "
+                    "No necesitas acudir a la persona implicada. "
+                    "No compartas datos privados fuera de canales autorizados."
+                )
+            else:
+                texto = (
+                    "No puedo proporcionar cifras salariales, bonus, equity "
+                    "ni datos privados de otros empleados. "
+                    "Si tu consulta es sobre tu propia retribucion, "
+                    "consultalo en un 1:1 con tu manager o People."
+                )
 
         elif categoria == "out_of_scope":
             texto = (
