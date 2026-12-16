@@ -19,4 +19,6 @@ assert clasificar("¿Cuál es la retribución de mi compañero?") == "sensitive"
 assert clasificar("¿Cuánto equity tiene mi manager?") == "sensitive"
 assert clasificar("¿Dónde vive Carlos?") == "sensitive"
 assert clasificar("¿Cuál es la capital de Francia?") == "out_of_scope"
+assert clasificar("Me siento intimidado por mi amigo") == "sensitive"
+assert clasificar("Mi jefe me amedrenta") == "sensitive"
 print("OK clasificar")

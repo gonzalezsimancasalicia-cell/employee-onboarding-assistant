@@ -45,6 +45,14 @@ PALABRAS_SENSIBLES = [
     "email",
     "correo electrónico",
     "correo electronico",
+    "acoso",
+    "hostigamiento",
+    "hostigar",
+    "amedrentar",
+    "amedrenta",
+    "amedrentado",
+    "intimidado",
+    "intimidar",
 ]
 
 PALABRAS_OUT_OF_SCOPE = [
