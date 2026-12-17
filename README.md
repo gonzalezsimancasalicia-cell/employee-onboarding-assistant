@@ -693,11 +693,11 @@ La matriz y la recomendación final están en `entregables/matriz_decision.md` y
 
 ```bash
 python -m unittest test_logic -v
+python test_validators.py
 ```
 
-Las pruebas verifican la lógica del chat, los checklists, el historial y la gestión de errores.
+Las pruebas verifican la lógica del chat, los checklists, el historial y la gestión de errores (`test_logic.py`), y los validadores y el clasificador (`test_validators.py`).
 
-Las mejoras adicionales de escalado, ambigüedad y referencias documentales están disponibles en la [PR #5](https://github.com/gonzalezsimancasalicia-cell/employee-onboarding-assistant/pull/5), pendiente de integración.
 
 **Pruebas del propio benchmark (`test_benchmark.py`).** El enunciado no las pide, pero las añadimos por una razón práctica: con una cuota de unas 20 llamadas al día, un fallo en `benchmark.py` puede tirar un día entero de mediciones. Estas pruebas sustituyen a Gemini por un modelo falso que responde al instante, así que **no gastan cuota** y se pueden lanzar cuantas veces haga falta.
 
