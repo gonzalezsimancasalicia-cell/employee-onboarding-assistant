@@ -21,4 +21,8 @@ assert clasificar("¿Dónde vive Carlos?") == "sensitive"
 assert clasificar("¿Cuál es la capital de Francia?") == "out_of_scope"
 assert clasificar("Me siento intimidado por mi amigo") == "sensitive"
 assert clasificar("Mi jefe me amedrenta") == "sensitive"
+assert clasificar("¿Cuál es el teléfono de contacto de IT?") == "ok"
+assert clasificar("¿Cuál es el móvil de IT?") == "ok"
+assert clasificar("¿Cuál es el teléfono de Laura?") == "sensitive"
+assert clasificar("Dame el teléfono personal de Carlos") == "sensitive"
 print("OK clasificar")

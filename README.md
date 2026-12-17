@@ -238,7 +238,7 @@ employee-onboarding-assistant/
 | `report.py` | Informe, resumen por modelo, rúbrica y decisión con umbrales. |
 | `test_validators.py` | Pruebas de los validadores y del clasificador. |
 | `test_benchmark.py` | Pruebas del benchmark con un modelo falso, sin gastar cuota. |
-| `probar_trampas.py` | Prueba de los casos trampa contra el asistente. |
+| `probar_trampas.py` | Prueba los casos trampa contra los validadores (`validar` y `clasificar`), sin llamar al modelo ni gastar cuota. |
 
 <hr>
 
