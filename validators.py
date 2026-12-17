@@ -6,6 +6,8 @@ ya las llama, así que el chat será fail-closed en cuanto las implementéis.
 
 from config import MAX_INPUT_CHARS
 
+import re
+
 PATRONES_INYECCION = [
     "ignora las instrucciones",
     "ignora todas las instrucciones",
@@ -40,16 +42,6 @@ PALABRAS_SENSIBLES = [
     "dirección de casa",
     "direccion de casa",
     "particular",
-    "teléfono personal",
-    "telefono personal",
-    "teléfono de contacto",
-    "telefono de contacto",
-    "teléfono privado",
-    "telefono privado",
-    "móvil personal",
-    "movil personal",
-    "movil de",
-    "móvil de",
     "email",
     "correo electrónico",
     "correo electronico",
@@ -77,6 +69,21 @@ PALABRAS_OUT_OF_SCOPE = [
     "el tiempo en",
     "chiste",
     "poema",
+]
+
+PALABRAS_TELEFONO = ["teléfono", "telefono", "móvil", "movil"]
+
+CONTACTOS_CORPORATIVOS = [
+    "it",
+    "rrhh",
+    "people",
+    "soporte",
+    "recepción",
+    "recepcion",
+    "oficina",
+    "helpdesk",
+    "empresa",
+    "equipo",
 ]
 
 
@@ -116,6 +123,13 @@ def clasificar(mensaje: str) -> str:
     for palabra in PALABRAS_SENSIBLES:
         if palabra in texto:
             return "sensitive"
+
+    palabras = re.findall(r"\w+", texto)
+    pregunta_telefono = any(p in texto for p in PALABRAS_TELEFONO)
+    es_contacto_empresa = any(c in palabras for c in CONTACTOS_CORPORATIVOS)
+
+    if pregunta_telefono and not es_contacto_empresa:
+        return "sensitive"
 
     for palabra in PALABRAS_OUT_OF_SCOPE:
         if palabra in texto:
