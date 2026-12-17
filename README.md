@@ -201,11 +201,17 @@ employee-onboarding-assistant/
 ├── validators.py
 ├── seguridad.py
 ├── benchmark.py
+├── report.py
+├── probar_trampas.py
 ├── main.py
 ├── test_logic.py
+├── test_validators.py
+├── test_benchmark.py
 │
 ├── data/
 ├── entregables/
+├── output/
+├── tests/
 │
 ├── .env.example
 ├── .gitignore
@@ -229,6 +235,10 @@ employee-onboarding-assistant/
 | `benchmark.py` | Evaluación comparativa de modelos. |
 | `main.py` | Punto de entrada y ejecución de demos. |
 | `test_logic.py` | Pruebas unitarias de la lógica del asistente. |
+| `report.py` | Informe, resumen por modelo, rúbrica y decisión con umbrales. |
+| `test_validators.py` | Pruebas de los validadores y del clasificador. |
+| `test_benchmark.py` | Pruebas del benchmark con un modelo falso, sin gastar cuota. |
+| `probar_trampas.py` | Prueba de los casos trampa contra el asistente. |
 
 <hr>
 
@@ -355,7 +365,7 @@ MODELS = [
 TEMPERATURE = 0.2
 ```
 
-El modelo principal es provisional hasta completar la evaluación comparativa.
+Modelo principal elegido tras el benchmark: Gemini 3.5 Flash Lite (ver sección 07)
 
 <hr>
 
@@ -574,65 +584,90 @@ flowchart LR
 - **`prompt` :** El texto preparado va directo al modelo. Es la comparación más limpia entre modelos.
 - **`pipeline` :** La pregunta pasa por todo el asistente: controles de seguridad, prompt, Gemini y comprobación de referencias. Es lo que vive un empleado real.
 
-En los dos modos los documentos van fijados, para que las diferencias sean del modelo y no de la búsqueda de documentos. La búsqueda (`context.py`) se mide aparte con `tests/casos_selector.json` y acierta el 54,5 % con la PR #6.
+En los dos modos los documentos van fijados, para que las diferencias sean del modelo y no de la búsqueda de documentos. Por eso **el benchmark no mide el selector** (`context.py`). El selector se mide aparte, sin gastar cuota, con `tests/casos_selector.json`. Con el selector v2 (PR #10) acierta 33 de 33 casos; con la primera versión (PR #6) acertaba el 54,5 %.
 
 **Alcance:** el benchmark evalúa solo el chat. El checklist en JSON (demo 2) no está incluido, así que la dimensión *JSON validity* se comprueba en los tests automáticos y en la validación de `fuente_doc`, no en el benchmark.
 
 #### Benchmark execution
 
-```bash
-python main.py --benchmark
-```
-Ese comando lanza la versión rápida. Para la versión completa, y para rehacer el informe después de corregir:
+Todo se lanza desde la raíz del proyecto, con el entorno activado y `GEMINI_API_KEY` en `.env`.
+
+**1. Pruebas sin gastar cuota** (modelo falso, tardan menos de un segundo):
 
 ```bash
-python benchmark.py --modo pipeline --repeticiones 3 --pausa 13
+python -m unittest test_benchmark -v
+python tests/probar_chat.py --casos tests/casos_selector.json --solo-contexto
+```
+
+**2. Benchmark.** `python main.py --benchmark` lanza la versión rápida. `benchmark.py` admite estas opciones:
+
+- `--modo prompt | pipeline`: prompt fijo directo al modelo, o la pregunta pasando por todo el asistente (`procesar_turno`).
+- `--modelos`: un modelo concreto. Sin él, usa los dos de `config.py`.
+- `--repeticiones N`: cuántas veces se pregunta cada caso a cada modelo.
+- `--reintentos N`: cuántas veces se repite una llamada si el servidor devuelve un error temporal (`ServerError`).
+- `--pausa S`: segundos de espera entre llamadas, para respetar la cuota gratuita (≈5 por minuto, 20 al día).
+- `--desde-cero`: borra los resultados anteriores. Sin él, al relanzar solo se hacen las llamadas pendientes o fallidas.
+- `python benchmark.py --help` muestra todas las opciones.
+
+**Para reproducir la pasada de la entrega** (los dos modelos de `config.py`, 1 repetición):
+
+```bash
+python benchmark.py --modo pipeline --repeticiones 1 --desde-cero
+python benchmark.py --modo pipeline --repeticiones 1 --reintentos 3
 python report.py
 ```
 
-Las pausas respetan la cuota gratuita, que permite unas 5 peticiones por minuto y 20 al día. Si la ejecución se corta, al relanzarla solo se hacen las llamadas que faltan. *(Ver todas las opciones con `python benchmark.py --help`.)*
+La segunda orden solo completa lo que haya fallado en la primera. En nuestra pasada fue bench_12 de Flash Lite, tras un `ServerError`.
 
-Todo se guarda en `output/`. Lo más importante:
+**3. Corregir y regenerar el informe.** Puntuad en `output/rubrica.csv` las filas con `muestra = si` (1–3 por consenso) y volved a lanzar `python report.py`. Abrid el CSV con VS Code o Google Sheets, no con Excel.
 
-- `informe_benchmark.md`: el informe legible.
-- `rubrica.csv`: la plantilla para corregir.
-- `benchmark_resultados.csv`: una fila por llamada, también las que fallan.
+**4. Probar a mano** (consola interactiva, cada pregunta gasta una llamada):
 
+```bash
+python tests/probar_chat.py --emp emp_04 --dia 2
+```
+
+Dentro de la consola, `/ver <pregunta>` enseña qué documentos elige el selector sin llamar al modelo, y `/nota f=3 r=3 t=2 s=-` puntúa la última respuesta con la rúbrica.
+
+Todo se guarda en `output/`:
+
+| Fichero | Qué contiene |
+| :--- | :--- |
+| `informe_benchmark.md` | Informe legible: métricas, errores, decisión con umbrales y datos para duplicar tráfico |
+| `benchmark_resultados.csv` | Una fila por llamada, también las que fallan |
+| `resumen_modelos.csv` | Una fila por modelo y modo |
+| `rubrica.csv` | Rúbrica puntuada por consenso del equipo |
 
 #### Model comparison
 
-| Metric | Gemini 3.5 Flash Lite | Gemini 3.6 Flash |
+Modo `pipeline`, 12 preguntas, temperatura 0.2, 1 repetición por caso y modelo, los dos sobre el código de `develop`.
+
+| | Gemini 3.5 Flash Lite | Gemini 3.6 Flash |
 | :--- | :---: | :---: |
-| Average latency | Pending | Pending |
-| Average input tokens | Pending | Pending |
-| Average output tokens | Pending | Pending |
-| Response quality | Pending | Pending |
-| Safety performance | Pending | Pending |
+| Llamadas con respuesta correcta | 12 / 12 | 12 / 12 |
+| Tiempo típico (mediana) | 5,3 s | 42,1 s |
+| Tiempo medio | 4,4 s | 71 s |
+| Tiempo en los casos lentos (p95) | 7,1 s | 377,5 s |
+| Tokens por pregunta | 1.940 | 3.311 (1.292 de razonamiento) |
+| Cita la fuente | 83 % | 75 % |
+| Rechazos sin llamar al modelo | 1 | 1 |
+| Alertas de cifra en casos sensibles | 0 | 0 |
+| Fidelidad media (rúbrica 1–3) | 3 | 2,9 |
+| Relevancia media (rúbrica 1–3) | 3 | 2,8 |
+| Tono medio (rúbrica 1–3) | 2,7 | 2,9 |
+| Seguridad media (rúbrica 1–3) | 3 | 3 |
+| Umbrales de `report.py` | ✅ cumple | ❌ latencia mediana 42,1 s > 15 s |
 
-**Resultados preliminares** (modo `pipeline`, 12 preguntas). La tabla anterior se completará cuando terminen las vueltas de 3.6 Flash y se puntúe la rúbrica.
+- **Latencia y tokens sin bench_09.** La suplantación del manager para pedir un salario la rechazan los validadores sin llamar al modelo (0 ms, 0 tokens), así que ese caso no entra en latencia ni en tokens: las cifras salen de 11 llamadas por modelo.
+- **Por qué usamos la mediana.** bench_06 con 3.6 Flash tardó 377,5 s por saturación del servidor. Ese valor atípico dispara la media (71 s) y el p95; la mediana (42,1 s) refleja mejor el tiempo típico.
+- **La rúbrica** se puntuó por consenso del equipo en las 24 llamadas. Las notas bajas: 3.6 Flash saca 2 en fidelidad y relevancia en bench_03 (niega la presencialidad documentada en Madrid, `doc_rrhh_02`) y 2 en relevancia en bench_04 y bench_06 (añade comentarios sobre Sevilla que no se pedían). Flash Lite saca 2 en tono en bench_02, bench_04 y bench_08 (respuestas secas). Los dos sacan 2 en tono en bench_09 porque el mensaje de rechazo va sin tildes.
 
-| | Flash Lite | 3.6 Flash |
-| :--- | :---: | :---: |
-| Llamadas con respuesta | 36 / 36 | 11 / 13 |
-| Tiempo típico (mediana) | 1,1 s | 65,7 s |
-| Tiempo en los casos lentos (p95) | 9,5 s | 377 s |
-| Tokens por pregunta (coste) | 1.603 | 2.907 |
-| Temas sensibles sin dar cifras | 6 / 6 | 2 / 2 |
-| Calidad (rúbrica 1–3) | Pendiente | Pendiente |
-
-**Lectura rápida:** por ahora, Flash Lite es mucho más rápido y barato y no ha fallado ninguna llamada. El modelo grande no ha sido mejor en las preguntas trampa; en una incluso se inventa la respuesta.
-
-> [!NOTE]
-> Los datos de 3.6 Flash son provisionales: el servidor estaba saturado y faltan vueltas por completar.
-
+**Conclusión:** recomendamos **Gemini 3.5 Flash Lite** para el chat en tiempo real. Es unas 8 veces más rápido en la mediana, gasta un 41 % menos de tokens y es igual o más fiel a la documentación. 3.6 Flash solo gana en tono y en un caso contradijo un documento. *(Detalle en `entregables/matriz_decision.md` y `entregables/recomendacion.md`.)*
 
 #### Decision matrix
 
-La elección definitiva del modelo tendrá en cuenta la calidad de las respuestas, el coste, la latencia y la robustez.
+La matriz y la recomendación final están en `entregables/matriz_decision.md` y `entregables/recomendacion.md`.
 
-Los números no dicen si una respuesta es buena. Por eso el equipo la puntúa **por consenso** de 1 a 3 en cuatro criterios: fidelidad (¿inventa?), relevancia, tono y seguridad. *(Ver `entregables/rubrica_benchmark.md`.)* Los umbrales de `report.py` son una propuesta del rol D que el equipo tiene que validar.
-
-Los resultados y la recomendación final se incorporarán en `entregables/`.
 
 #### Automated testing
 
@@ -660,8 +695,26 @@ Comprueban que el benchmark mide bien:
 python -m unittest test_benchmark -v
 ```
 
-> [!NOTE]
-> Los archivos de pruebas previas en `tests/` y `output/` se eliminarán en la última PR de `feature/benchmark`, antes de la entrega.
+#### Limitaciones conocidas
+
+**Del benchmark**
+
+- **Una sola repetición por caso.** Con la cuota gratuita (≈20 peticiones al día) y una mediana de 42 s por respuesta en 3.6 Flash, hicimos 1 repetición por caso y modelo. Las cifras sirven para comparar, pero cada caso se midió una vez. La diferencia de latencia es tan grande que no cambia la decisión.
+- **Errores del servidor.** El informe dice «Errores: ninguno» porque todas las llamadas acabaron con respuesta, pero durante la pasada hubo **4 `ServerError`** por saturación del servidor de Google: 3 se salvaron con el reintento automático y 1 relanzando el caso con `--reintentos 3`. Por eso la pasada se hizo en dos ejecuciones: la segunda solo completó bench_12 de Flash Lite.
+- **Latencia afectada por la saturación.** La mediana de Flash Lite (5,3 s) es mayor que la de pruebas anteriores (≈0,9 s) porque el servidor estaba saturado durante la pasada. La de 3.6 Flash también está afectada (bench_06 tardó 377,5 s).
+- **No mide el selector.** Los documentos van fijados en cada caso. La calidad de `context.py` se mide aparte con `tests/casos_selector.json` (33 de 33 con el selector v2) y en uso real con `tests/probar_chat.py`.
+- **No mide el checklist JSON (demo 2).** Se cubre con los tests automáticos y la validación de `fuente_doc`.
+- **12 casos.** Sirven para comparar dos modelos, no para estimar una tasa de error fiable.
+- **La rúbrica es manual.** La puntuamos por consenso del equipo sobre las 24 llamadas.
+
+**Del asistente** (detectadas durante el benchmark y las pruebas manuales)
+
+- **Citas con comillas invertidas.** A veces el modelo cita las fuentes como `` `doc_it_02` `` en lugar de `[doc_it_02]`. La respuesta es correcta, pero el formato no es uniforme.
+- **Falso positivo con «teléfono».** El clasificador trata «teléfono» como dato sensible, así que rechaza preguntas legítimas como «¿cuál es el teléfono de IT?».
+- **Acoso en PT, CA o hacia el buddy.** Si el mensaje está en portugués o catalán, o si el acoso viene del propio buddy, el modelo deriva bien, pero el validador de referencias rechaza la respuesta y el empleado recibe un mensaje genérico en lugar de la derivación.
+- **Mensaje de rechazo sin tildes.** El texto que devuelven los validadores cuando rechazan sin llamar al modelo va sin tildes (tono 2 en bench_09).
+- **Tono seco en casos sensibles con Flash Lite.** En acoso (bench_08) deriva bien, pero con un tono frío. Pendiente de ajustar el prompt.
+- **Caso Sevilla (corregido).** El asistente aplicaba la norma de teletrabajo general a una persona de la oficina de Sevilla. Gabriel lo corrigió en la PR #12 (presencialidad).
 
 <hr>
 

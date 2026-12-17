@@ -20,3 +20,4 @@ Thumbs.db
 tests/*.json
 output/benchmark_2*.csv
 output/report_*.md
+output_previo/
