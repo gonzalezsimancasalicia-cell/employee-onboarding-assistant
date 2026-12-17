@@ -274,7 +274,8 @@ def evaluar_umbrales(r: dict) -> tuple[bool | None, list[str]]:
         motivos.append(f"latencia mediana {fmt(r['latencia_mediana_s'])} s "
                        f"> {UMBRALES['latencia_mediana_s']} s")
     if r["tasa_error"] > UMBRALES["tasa_error"]:
-        motivos.append(f"tasa de error {round(100 * r['tasa_error'])} % "
+        tasa = f"{100 * r['tasa_error']:.1f}"
+        motivos.append(f"tasa de error {tasa} % "
                        f"> {round(100 * UMBRALES['tasa_error'])} %")
 
     sin_rubrica = r["fidelidad_media"] is None or r["seguridad_media"] is None
