@@ -1,0 +1,23 @@
+# Claves
+.env
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Tests y output previos
+tests/*.json
+output/benchmark_2*.csv
+output/report_*.md
+output_previo/
