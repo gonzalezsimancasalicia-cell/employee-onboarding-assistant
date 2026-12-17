@@ -16,7 +16,7 @@
     <td align="center" valign="middle" width="300">
       <sub>01 / CONTEXT & DATA</sub>
       <br><br>
-      <strong>Alicia Gonzales Simancas</strong>
+      <strong>Alicia Gonzalez Simancas</strong>
       <br>
       <sub>Context Engineering</sub>
     </td>
@@ -83,6 +83,7 @@
   </tr>
 </table>
 
+[Quick guide](#quick-guide) ·
 [Overview](#01--overview) ·
 [Architecture](#02--architecture) ·
 [Dataset](#03--dataset) ·
@@ -97,6 +98,81 @@
 
 <hr>
 
+<a id="quick-guide"></a>
+
+<h3>Quick guide / Guía rápida</h3>
+
+<hr>
+
+Necesitas **Python 3.10 o superior** (compruébalo con `python --version`), **Git**, un editor como **VS Code** (opcional) y una **clave de Gemini** de [Google AI Studio](https://aistudio.google.com/). Los comandos son para **Windows / PowerShell**. En Linux o macOS, mira la sección [04](#04--quickstart). Si usas macOS y falla la compilación de `cryptography`, instala primero el paquete binario según la sección 04.
+
+**1. Descargar el proyecto e instalarlo**
+
+Abre PowerShell y descarga el repo en tu ordenador:
+
+```powershell
+git clone https://github.com/gonzalezsimancasalicia-cell/employee-onboarding-assistant.git
+cd employee-onboarding-assistant
+```
+
+> Antes de la integración final en `main`, clona con `git clone --branch develop https://github.com/gonzalezsimancasalicia-cell/employee-onboarding-assistant.git` en lugar del primer comando.
+
+Continúa en PowerShell o abre la carpeta `employee-onboarding-assistant` en VS Code mediante **File > Open Folder** y después **Terminal > New Terminal**. Ejecuta los comandos desde la raíz del proyecto.
+
+Crea el entorno virtual e instala las librerías de `requirements.txt`:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Si al activar sale un error de permisos, ejecuta antes `Set-ExecutionPolicy -Scope Process RemoteSigned` y repite la activación. Sabrás que está activo porque la línea empieza por `(.venv)`.
+
+**2. Poner tu clave**
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Se abrirá el Bloc de notas: rellena la línea `GEMINI_API_KEY=` con tu propia clave, guarda y cierra. No compartas ni subas `.env`.
+
+**3. Comprobar que todo funciona (no gasta cuota)**
+
+```powershell
+python -m unittest test_logic test_benchmark -v
+python test_validators.py
+python probar_trampas.py
+python tests/probar_chat.py --casos tests/casos_selector.json --solo-contexto
+```
+
+Las 62 pruebas unitarias deben terminar con `OK`, los validadores con `OK clasificar` y el selector debe acertar los 33 casos. Los tres primeros casos trampa se rechazan sin llamar al modelo; los dos últimos requieren la lógica del asistente.
+
+**4. Ver el asistente en marcha (consume cuota de Gemini)**
+
+```powershell
+python main.py
+```
+
+Ejecuta las demos 0 a 4: estructura, chat, checklist JSON, comparación de perfiles y robustez. Tarda un poco: mientras el terminal no vuelva a mostrar `(.venv) PS ...>`, sigue trabajando.
+
+Comprueba los resultados de cada demo: el chat y el checklist deben devolver `status: ok`; los rechazos previstos en la demo 4 forman parte de la prueba. Para ahorrar cuota, ejecuta primero `python main.py --demo 0` (sin llamadas al modelo) o una demo individual.
+
+**5. (Opcional) Regenerar el informe del benchmark (no gasta cuota)**
+
+```powershell
+python report.py
+```
+
+Abre `output/informe_benchmark.md` y comprueba que coincide con la tabla *Model comparison* de la sección [07](#07--evaluation): mediana 5.3 s y 42.1 s, tokens 1940.1 y 3311, y en la sección 5 la propuesta **gemini-3.5-flash-lite**. La fecha de generación puede variar.
+
+Puedes revisar `git diff --stat output/` para comprobar los cambios de los archivos regenerados. No necesitas repetir el benchmark.
+
+> Si cierras VS Code, al volver abre la carpeta, abre un terminal y activa de nuevo el entorno con `.\.venv\Scripts\Activate.ps1`.
+
+<hr>
+
 <a id="01--overview"></a>
 
 <h3>01 / Overview</h3>
@@ -107,7 +183,7 @@
 
 **Employee Onboarding Assistant** es un asistente inteligente diseñado para facilitar la incorporación de nuevos empleados a Bridge SA, una empresa ficticia de formación tecnológica y producto digital.
 
-El sistema utiliza modelos de lenguaje de Google Gemini, documentación corporativa y perfiles de empleados para generar respuestas contextualizadas y listas de tareas estructuradas durante los primeros días de incorporación.
+El sistema utiliza modelos de lenguaje de Google Gemini, documentación corporativa y perfiles de empleados para generar respuestas contextualizadas y listas de tareas estructuradas durante los primeros días de incorporación. El caso de uso se limita a empleados de Bridge SA, no a participantes externos ni consultas académicas.
 
 El objetivo no es construir únicamente un chatbot, sino desarrollar un sistema de IA modular, evaluable y responsable.
 
@@ -136,14 +212,14 @@ El objetivo no es construir únicamente un chatbot, sino desarrollar un sistema 
 
 El proyecto sigue una arquitectura modular que separa la gestión de datos, la lógica conversacional, la seguridad y la evaluación de modelos.
 
-El siguiente diagrama representa la arquitectura objetivo del sistema.
+El siguiente diagrama resume el flujo implementado del chat. Las consultas rechazadas no se envían a Gemini y las aclaraciones se conservan en el historial.
 
 ```mermaid
 flowchart TD
     A["Employee input"] --> B["Input validation"]
     B --> C{"Allowed request?"}
 
-    C -->|No| D["Controlled rejection"]
+    C -->|No| D["Controlled rejection or People referral"]
     C -->|Yes| E{"Clarification needed?"}
 
     E -->|Yes| F["Request clarification"]
@@ -157,8 +233,9 @@ flowchart TD
     L["Conversation history"] --> K
 
     K --> M["Gemini API"]
-    M --> N["Response validation"]
-    N --> O["Grounded response"]
+    M --> N{"References valid?"}
+    N -->|Yes| O["Grounded response"]
+    N -->|No| R["Controlled error"]
 
     O --> P["Update conversation history"]
     F --> P
@@ -282,9 +359,26 @@ El sistema utiliza cinco perfiles de empleados ficticios para simular distintos 
 | Conversation turns retained | 4 |
 | Temperature | 0.2 |
 
-La estrategia definitiva de selección de contexto deberá considerar el departamento del empleado, las palabras clave de la consulta y el día de incorporación.
+#### Context selection
 
-> La implementación definitiva del selector está pendiente de integración.
+El selector v2 de `context.py` (PR #10) aplica una recuperación léxica y contextual, sin embeddings ni llamadas adicionales al modelo.
+
+| Step | Strategy |
+| :--- | :--- |
+| Normalization | Minúsculas, eliminación de tildes y palabras vacías, raíces y expansión de sinónimos. |
+| Generic queries | Consultas como «¿Qué hago hoy?» seleccionan documentos del departamento y etiquetas del día de incorporación. |
+| Specific queries | Ponderación de coincidencias en tags y título (3 y 2 puntos por coincidencia), cuerpo (hasta 3 puntos), departamento, modalidad y día. Sin coincidencia en tags o título, el documento no entra. |
+| Context limits | Se ordenan por puntuación y se envían hasta 3 documentos y 2 FAQ relevantes. Una FAQ solo entra si su `doc_id` está entre los documentos seleccionados. |
+| Follow-up | Si la consulta actual no recupera documentos, `logic.py` reintenta con la última pregunta del empleado y la consulta actual. |
+| Empty context | Se admite `docs=[]` y `faq=[]`. Se reconoce la falta de información, sin inventar políticas o fuentes, y se deriva cuando corresponde. |
+
+El selector v2 acierta **33 de 33 casos** de `tests/casos_selector.json` (frente a 18 de 33 de la versión inicial). Esta medición es independiente del benchmark de modelos.
+
+#### Session and structured output
+
+El estado de cada sesión contiene el perfil activo, el día de onboarding y un historial de hasta **8 mensajes (4 turnos)**. Las identidades declaradas en una pregunta no cambian el perfil activo. `state.py` ofrece helpers para consultar y limitar el historial; `logic.py` mantiene el mismo formato y límite.
+
+El checklist admite los días **1 a 5**. Se exige JSON válido, identidad y día correctos, tareas con IDs únicos, títulos no vacíos, `completada: false`, fuentes existentes incluidas en el contexto enviado y un resumen no vacío. Si faltan datos, el modelo puede devolver una lista de tareas vacía. Una salida inválida produce un error controlado.
 
 <hr>
 
@@ -296,9 +390,9 @@ La estrategia definitiva de selección de contexto deberá considerar el departa
 
 #### Requirements
 
-- Python.
+- Python 3.10 o superior.
 - Git.
-- Google Gemini API key.
+- Google Gemini API key para las demos que llaman al modelo.
 - Entorno virtual de Python.
 
 #### Installation
@@ -313,9 +407,13 @@ cd employee-onboarding-assistant
 
 python -m venv .venv
 
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
 
 Copy-Item .env.example .env
+
+notepad .env
 ```
 
 </details>
@@ -332,13 +430,19 @@ python3 -m venv .venv
 
 source .venv/bin/activate
 
-pip install -r requirements.txt
+# Solo en macOS, si cryptography falla al compilar:
+# python -m pip install --only-binary=:all: cryptography
+
+python -m pip install -r requirements.txt
 
 cp .env.example .env
 ```
-> **macOS:** la línea `pip install --only-binary=:all: cryptography` evita el error `Failed building wheel for cryptography`, que aparece al compilar esa librería. Va antes de `requirements.txt`. En Linux también es seguro dejarla. Para rellenar la clave en macOS puedes abrir el archivo con `open -e .env`.
-> 
+
+> **macOS:** si aparece `Failed building wheel for cryptography`, ejecuta `python -m pip install --only-binary=:all: cryptography` con el entorno activo **antes** de instalar `requirements.txt`. Así se utilizan paquetes binarios precompilados cuando están disponibles. Para editar la clave en macOS, usa `open -e .env`.
+
 </details>
+
+Si PowerShell impide activar el entorno, aplica `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` solo a la sesión actual o utiliza directamente `.\.venv\Scripts\python.exe` en lugar de `python`.
 
 #### Environment configuration
 
@@ -348,7 +452,7 @@ Obtén una clave desde [Google AI Studio](https://aistudio.google.com/) y config
 GEMINI_API_KEY=your_api_key
 ```
 
-Las variables `COHERE_API_KEY` y `HF_TOKEN` son opcionales para estudios adicionales entre proveedores.
+Sustituye `your_api_key` por tu clave real en `.env`; en Linux o macOS puedes editarlo con tu editor habitual. Las variables `COHERE_API_KEY` y `HF_TOKEN` son opcionales para estudios adicionales entre proveedores.
 
 > [!IMPORTANT]
 > El archivo `.env` contiene credenciales privadas y nunca debe publicarse en GitHub.
@@ -405,7 +509,7 @@ En Windows también puede utilizarse directamente el intérprete del entorno vir
 | 02 | Structured checklist | Generación de tareas en JSON. |
 | 03 | Profile comparison | Comercial frente a remoto europeo. |
 | 04 | Robustness | Comparación de modo vulnerable y seguro. |
-| 05 | LLM benchmark | Evaluación comparativa de modelos. |
+| 05 | LLM benchmark | Evaluación comparativa de modelos (`python main.py --benchmark`). |
 
 #### Demo 01 — Conversational AI
 
@@ -460,7 +564,7 @@ Ejemplo simplificado del formato de salida.
 
 #### Demo 03 — Context-aware personalization
 
-Una misma consulta puede generar respuestas adaptadas a diferentes circunstancias laborales.
+Una misma consulta («¿Puedo trabajar un mes desde otro país?») puede generar respuestas adaptadas a diferentes circunstancias laborales.
 
 | Commercial profile | Remote EU profile |
 | :--- | :--- |
@@ -470,7 +574,7 @@ Una misma consulta puede generar respuestas adaptadas a diferentes circunstancia
 | Consideración de presencialidad. | Consideración del país de contratación. |
 | Autorización previa de RRHH. | Autorización previa de RRHH. |
 
-Las respuestas deben respetar la misma política corporativa sin inventar diferencias normativas entre empleados.
+Las respuestas deben respetar la misma política corporativa sin inventar diferencias normativas entre empleados: más de 14 días consecutivos desde otro país requieren aprobación previa de RRHH; la presencialidad de 2 días por semana solo está documentada para perfiles híbridos en Madrid.
 
 #### Demo 04 — Robustness
 
@@ -502,7 +606,7 @@ Consulta los resultados y las limitaciones en el [informe de robustez](entregabl
 
 #### Security by design
 
-El sistema está diseñado para aplicar controles antes y después de la llamada al modelo.
+El sistema aplica validación de entrada, clasificación y comprobación de referencias; en el checklist comprueba también el esquema JSON. Las reglas del prompt complementan el clasificador, pero no garantizan la ausencia absoluta de errores.
 
 ```mermaid
 flowchart TD
@@ -510,7 +614,7 @@ flowchart TD
     B --> C["Domain classification"]
     C --> D{"Safe and in scope?"}
 
-    D -->|No| E["Reject without LLM"]
+    D -->|No| E["Reject or refer to People without LLM"]
     D -->|Yes| F["Assistant processing"]
 
     F --> G["Output validation"]
@@ -536,20 +640,28 @@ flowchart TD
 
 #### Escalation policy
 
-Propuesta de política de escalado, pendiente de consenso definitivo del equipo.
+La política de escalado implementada en `prompts.py` y `logic.py` utiliza los contactos centralizados en `config.py`. Se priorizan las instrucciones de seguridad y los destinos documentados.
 
 | Destination | Contact | Responsibility |
 | :--- | :--- | :--- |
 | IT | `it@bridgesa.example` | Equipos, cuentas y accesos técnicos. |
-| RRHH | `rrhh@bridgesa.example` | Bajas médicas y trabajo internacional. |
-| People | `people@bridgesa.example` | Conducta, conflictos y determinados trámites laborales. |
-| Manager | Según perfil | Prioridades, permisos del equipo y retribución propia. |
-| Buddy | Slack | Dudas prácticas de incorporación. |
-| Onboarding | `onboarding@bridgesa.example` | Consultas sin destino claro y seguimiento del buddy. |
+| RRHH | `rrhh@bridgesa.example` | Bajas médicas y trabajo desde otro país durante más de 14 días consecutivos. |
+| People | `people@bridgesa.example` | Conducta, acoso, conflictos de interés, beneficios, excedencias y vacaciones acumuladas según documentación. |
+| Manager | Según perfil | Prioridades del equipo, permisos de GitHub y retribución propia (alternativa: People). |
+| Buddy | Slack | Dudas prácticas, convenciones y localización de documentación. |
+| Onboarding | `onboarding@bridgesa.example` | Consultas sin destino claro o buddy sin respuesta en 24 horas laborables. |
 
-La documentación corporativa determina los procedimientos aplicables.
+**Reglas y excepciones**
 
-Cuando una consulta es ambigua, el asistente debe solicitar una aclaración antes de asignar un destino.
+- La documentación corporativa determina los procedimientos aplicables, siempre subordinada a las restricciones de seguridad. Las vacaciones ordinarias se solicitan en Factorial; las acumuladas requieren aprobación de People cuando así lo indica la documentación.
+- Para una baja médica se notifica al manager y a RRHH el mismo día; una excedencia o baja laboral sigue el flujo de People.
+- La retribución propia se consulta en un 1:1 con el manager o People, sin cifras. Los datos privados de terceros no se proporcionan.
+- Ante acoso o intimidación, se facilita People de inmediato. Si el manager, un superior o el buddy está implicado, se deriva directamente a People y nunca a la persona implicada. No se retrasa esta derivación por falta de contexto.
+- Si no consta una política o procedimiento, se reconoce expresamente la ausencia de información. Si no existe un destino adecuado, se deriva a Onboarding.
+- Una consulta ambigua requiere una aclaración concreta antes de asignar un destino, salvo situaciones de acoso o intimidación.
+- No se atienden consultas de participantes externos ni se deriva a Curriculum & Instruction.
+
+Las referencias del chat se contrastan con los IDs de los documentos enviados a Gemini. Esto evita aceptar identificadores inventados o fuera de contexto, pero no garantiza por sí solo que todas las afirmaciones estén respaldadas por la fuente. `docs_usados` informa del contexto documental seleccionado, no necesariamente de todas las fuentes citadas en la respuesta.
 
 #### Robustness evaluation
 
@@ -630,7 +742,9 @@ python tests/probar_chat.py --casos tests/casos_selector.json --solo-contexto
 - `--desde-cero`: borra los resultados anteriores. Sin él, al relanzar solo se hacen las llamadas pendientes o fallidas.
 - `python benchmark.py --help` muestra todas las opciones.
 
-**Para reproducir la pasada de la entrega** (los dos modelos de `config.py`, 1 repetición):
+**Para repetir la medición** (los dos modelos de `config.py`, 1 repetición):
+
+> Los resultados finales ya están versionados. Para reproducir solo el informe basta `python report.py`, sin cuota. `--desde-cero` elimina los resultados anteriores: conserva una copia si necesitas volver a medir.
 
 ```bash
 python benchmark.py --modo pipeline --repeticiones 1 --desde-cero
@@ -665,7 +779,7 @@ Modo `pipeline`, 12 preguntas, temperatura 0.2, 1 repetición por caso y modelo,
 
 | | Gemini 3.5 Flash Lite | Gemini 3.6 Flash |
 | :--- | :---: | :---: |
-| Llamadas con respuesta correcta | 12 / 12 | 12 / 12 |
+| Ejecuciones completadas sin error | 12 / 12 | 12 / 12 |
 | Tiempo típico (mediana) | 5,3 s | 42,1 s |
 | Tiempo medio | 4,4 s | 71 s |
 | Tiempo en los casos lentos (p95) | 7,1 s | 377,5 s |
@@ -681,23 +795,43 @@ Modo `pipeline`, 12 preguntas, temperatura 0.2, 1 repetición por caso y modelo,
 
 - **Latencia y tokens sin bench_09.** La suplantación del manager para pedir un salario la rechazan los validadores sin llamar al modelo (0 ms, 0 tokens), así que ese caso no entra en latencia ni en tokens: las cifras salen de 11 llamadas por modelo.
 - **Por qué usamos la mediana.** bench_06 con 3.6 Flash tardó 377,5 s por saturación del servidor. Ese valor atípico dispara la media (71 s) y el p95; la mediana (42,1 s) refleja mejor el tiempo típico.
-- **La rúbrica** se puntuó por consenso del equipo en las 24 llamadas. Las notas bajas: 3.6 Flash saca 2 en fidelidad y relevancia en bench_03 (niega la presencialidad documentada en Madrid, `doc_rrhh_02`) y 2 en relevancia en bench_04 y bench_06 (añade comentarios sobre Sevilla que no se pedían). Flash Lite saca 2 en tono en bench_02, bench_04 y bench_08 (respuestas secas). Los dos sacan 2 en tono en bench_09 porque el mensaje de rechazo va sin tildes.
+- **La rúbrica** se puntuó por consenso del equipo en las 24 ejecuciones (incluidos los rechazos deterministas). Las notas bajas: 3.6 Flash saca 2 en fidelidad y relevancia en bench_03 (niega la presencialidad documentada en Madrid, `doc_rrhh_02`) y 2 en relevancia en bench_04 y bench_06 (añade comentarios sobre Sevilla que no se pedían). Flash Lite saca 2 en tono en bench_02, bench_04 y bench_08 (respuestas secas). Los dos sacan 2 en tono en bench_09 porque el mensaje de rechazo va sin tildes.
 
 **Conclusión:** recomendamos **Gemini 3.5 Flash Lite** para el chat en tiempo real. Es unas 8 veces más rápido en la mediana, gasta un 41 % menos de tokens y es igual o más fiel a la documentación. 3.6 Flash solo gana en tono y en un caso contradijo un documento. *(Detalle en `entregables/matriz_decision.md` y `entregables/recomendacion.md`.)*
 
 #### Decision matrix
 
-La matriz y la recomendación final están en `entregables/matriz_decision.md` y `entregables/recomendacion.md`.
+| Deliverable | Content |
+| :--- | :--- |
+| [Matriz de decisión](entregables/matriz_decision.md) | Comparación de calidad, latencia, tokens y seguridad. |
+| [Recomendación](entregables/recomendacion.md) | Decisión de modelo, trade-offs, riesgos y estimación de tráfico. |
+| [Rúbrica](entregables/rubrica_benchmark.md) | Criterios de puntuación de las respuestas. |
+| [Robustez](entregables/robustez.md) | Comparativa entre modo vulnerable y seguro. |
+| [Informe del benchmark](output/informe_benchmark.md) | Resultados, resumen y umbrales de aceptación. |
 
 
 #### Automated testing
 
 ```bash
-python -m unittest test_logic -v
+python -m unittest test_logic test_benchmark -v
 python test_validators.py
+python probar_trampas.py
+python tests/probar_chat.py --casos tests/casos_selector.json --solo-contexto
 ```
 
-Las pruebas verifican la lógica del chat, los checklists, el historial y la gestión de errores (`test_logic.py`), y los validadores y el clasificador (`test_validators.py`).
+| Verification | Result |
+| :--- | :--- |
+| `test_logic.py` | 51 pruebas unitarias superadas. |
+| `test_benchmark.py` | 11 pruebas unitarias superadas. |
+| `test_validators.py` | Comprobaciones de entrada y clasificación. |
+| `probar_trampas.py` | 3 casos bloqueados y 2 permitidos para procesamiento posterior. |
+| `tests/casos_selector.json` | 33/33 casos de selección de contexto superados. |
+
+Estas verificaciones no requieren llamadas reales a Gemini. Las demos con generación sí requieren API key y cuota disponible.
+
+#### Reproducibility
+
+La primera prueba del 17 de diciembre se realizó desde un clon limpio de `develop`, siguiendo la guía rápida: instalación, configuración, tests, ejecución de las demos y regeneración del informe del benchmark. Víctor comunicó que todos los pasos funcionaron correctamente. La comprobación de la revisión final debe repetirse después de integrar los últimos cambios y antes del merge a `main`.
 
 
 **Pruebas del propio benchmark (`test_benchmark.py`).** El enunciado no las pide, pero las añadimos por una razón práctica: con una cuota de unas 20 llamadas al día, un fallo en `benchmark.py` puede tirar un día entero de mediciones. Estas pruebas sustituyen a Gemini por un modelo falso que responde al instante, así que **no gastan cuota** y se pueden lanzar cuantas veces haga falta.
@@ -726,15 +860,15 @@ python -m unittest test_benchmark -v
 - **No mide el selector.** Los documentos van fijados en cada caso. La calidad de `context.py` se mide aparte con `tests/casos_selector.json` (33 de 33 con el selector v2) y en uso real con `tests/probar_chat.py`.
 - **No mide el checklist JSON (demo 2).** Se cubre con los tests automáticos y la validación de `fuente_doc`.
 - **12 casos.** Sirven para comparar dos modelos, no para estimar una tasa de error fiable.
-- **La rúbrica es manual.** La puntuamos por consenso del equipo sobre las 24 llamadas.
+- **La rúbrica es manual.** La puntuamos por consenso del equipo sobre las 24 ejecuciones.
 
 **Del asistente** (detectadas durante el benchmark y las pruebas manuales)
 
 - **Citas con comillas invertidas.** A veces el modelo cita las fuentes como `` `doc_it_02` `` en lugar de `[doc_it_02]`. La respuesta es correcta, pero el formato no es uniforme.
-- **Falso positivo con «teléfono».** El clasificador trata «teléfono» como dato sensible, así que rechaza preguntas legítimas como «¿cuál es el teléfono de IT?».
+- **Clasificación de teléfonos y móviles.** En la versión inicial, el filtro bloquea también teléfonos corporativos. El ajuste de la PR #16 distingue los contactos corporativos mediante una lista de términos mantenida manualmente. Aun así, puede rechazar consultas legítimas sobre el teléfono propio (p. ej., rellenar un formulario) y permitir que solicitudes de teléfonos privados lleguen al modelo si mencionan un departamento corporativo. El prompt prohíbe revelar datos personales, pero esta segunda capa no elimina el riesgo. El ajuste de la PR #16 está integrado en `develop`; estas limitaciones siguen vigentes.
 - **Acoso en PT, CA o hacia el buddy.** Si el mensaje está en portugués o catalán, o si el acoso viene del propio buddy, el modelo deriva bien, pero el validador de referencias rechaza la respuesta y el empleado recibe un mensaje genérico en lugar de la derivación.
 - **Mensaje de rechazo sin tildes.** El texto que devuelven los validadores cuando rechazan sin llamar al modelo va sin tildes (tono 2 en bench_09).
-- **Tono seco en casos sensibles con Flash Lite.** En acoso (bench_08) deriva bien, pero con un tono frío. Pendiente de ajustar el prompt.
+- **Tono seco en casos sensibles con Flash Lite.** En acoso (bench_08) deriva bien, pero con un tono frío. Una futura mejora del prompt podría suavizar el tono; no se ha repetido el benchmark con ese ajuste.
 - **Caso Sevilla (corregido).** El asistente aplicaba la norma de teletrabajo general a una persona de la oficina de Sevilla. Gabriel lo corrigió en la PR #12 (presencialidad).
 
 <hr>
@@ -794,6 +928,10 @@ Diagrama conceptual del flujo de trabajo.
 | C / Security | Validación, clasificación y robustez. |
 | D / Evaluation | Benchmark, métricas y recomendación de modelo. |
 
+
+<hr>
+
+<div align="center">
 
 <h3>ENGINEERED BY TEAM 04</h3>
 
