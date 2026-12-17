@@ -336,7 +336,8 @@ pip install -r requirements.txt
 
 cp .env.example .env
 ```
-
+> **macOS:** la línea `pip install --only-binary=:all: cryptography` evita el error `Failed building wheel for cryptography`, que aparece al compilar esa librería. Va antes de `requirements.txt`. En Linux también es seguro dejarla. Para rellenar la clave en macOS puedes abrir el archivo con `open -e .env`.
+> 
 </details>
 
 #### Environment configuration
